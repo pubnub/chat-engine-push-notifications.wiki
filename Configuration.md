@@ -8,7 +8,7 @@ npm install chat-engine-notifications
 Plug-in is extension of [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html)'s `Me` object and it should be registered for it. In [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) initialization code add next code:  
 ```js
 import ChatEngineCore from 'chat-engine';
-import { plugin } from 'chat-engine-push-notifications';
+import { plugin } from 'chat-engine-notifications';
 
 const ChatEngine = ChatEngineCore.create(
     { publishKey: '<PubNub account publish key>', subscribeKey: '<PubNub account subscribe key>' },

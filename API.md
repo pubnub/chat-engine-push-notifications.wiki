@@ -1,4 +1,109 @@
-# Plugin API list
-Plugin provide set of functions to work with notifications.  
-After registration with ChatEngine (as shown in plugin [configuration](Configuration)), new property appear for `Me` called `notifications` - this is entry point for calling API and handling events.  
-**NOTE:** ChatEngine create `Me` instance only after connection and it became available for usage only when `$.ready` event emitted by ChatEngine.
+Plug-in provide set of functions to work with notifications.  
+After registration with [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html), new property appear for _[Me](https://chat-engine-docs.surge.sh/docs/Me.html)_ called `notifications` - this is entry point for calling API and handling events.  
+
+**NOTE:** [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) create _[Me](https://chat-engine-docs.surge.sh/docs/Me.html)_ instance only after connection and it became available for usage only when `$.ready` event emitted by [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
+```js
+const ChatEngine = ChatEngineCore.create(
+    { publishKey: '<PubNub account publish key>', subscribeKey: '<PubNub account subscribe key>' },
+    { endpoint: `http://<local machine network address>:3000/insecure` }
+);
+
+ChatEngine.protoPlugin('Me', plugin({
+   events: ['$.invite', 'message'],
+   platforms: { ios: true, android: true }
+));
+
+ChatEngine.on('$.ready', ()=> {
+    // ChatEngine.me.notifications - now available.
+});
+ChatEngine.connect('user', { user: 'data' }, 'secret/password');
+```
+
+## Functions
+
+### Get application's icon badge number
+This function allow to request this information from native application and get **asynchronous** response through passed _callback_ function.  
+
+`applicationIconBadgeNumber((number) => {})`  
+ 
+| Parameter | Type | Required | Description |
+|:-:|:-:|:-:|:-|
+| callback  | (number) => {} | true | Used for **asynchronous** response from native module with requested information. |  
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.applicationIconBadgeNumber(number => 
+    console.log(`Application's icon badge number is: ${number}`));
+...
+```
+
+### Set application's icon badge number
+This function allow to change currently displayed application's icon badge number to passed value.  
+
+`setApplicationIconBadgeNumber(number)`  
+
+| Parameter | Type | Required | Description |
+|:-:|:-:|:-:|:-|
+| number  | Number | true | Value which should be shown on application's icon badge. |  
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.setApplicationIconBadgeNumber(3);
+...
+```
+
+### Request permissions to use push notifications.
+This function allow to request permissions from native application to register device to receive remote notifications.  
+**iOS** environment additionally allow to configure which _permissions_ for notifications should be requested and allow to specify notification handling _category_.  
+Function return _Promise_ which if required to update interface can be handled.  
+
+`requestPermissions(permissions, categories)`  
+
+| Parameter | Type | Required | Description |
+|:-:|:-:|:-:|:-|
+| permissions  | [Permissions](data-objects#notification-permissions) | **iOS only** | Object represent notification features which application would like to use. |  
+| categories  | [CENotificationCategory](cenotificationcategory)[] | **iOS only** | Array of `CENotificationCategory` instance to configure interactive notifications handling. |  
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.requestPermissions({alert: true, badge: false, sound: true})
+    .then(permissions => console.log('Granted with permissions:', JSON.stringify(permissions)))
+    .catch(error => console.log('Permissions request did fail:', error));
+...
+```
+
+### Get initial notification
+This function allow to receive notification which has been used to open application.  
+Notification will be sent along with `$.notifications.received` event.
+
+`deliverInitialNotification()`
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.deliverInitialNotification();
+...
+```
+
+### Get list of all delivered notifications
+This function allow **asynchronously** request native module to get list of all notifications which has been sent by [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) and delivered to user's device and return them through passed _callback_ function.  
+
+`deliveredNotifications((notifications) => {})`  
+
+| Parameter | Type | Required | Description |
+|:-:|:-:|:-:|:-|
+| callback  | (notifications) => {} | true | Used for **asynchronous** response from native module with requested information. `notifications` - list of [Notification](data-objects#notification-payload) objects.  |  
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.deliveredNotifications(notifications => {
+    notifications.forEach(notification => {
+        // Handle notification
+    });
+});
+...
+```

@@ -100,11 +100,8 @@ This function allow **asynchronously** request native module to get list of all 
 **Example:**
 ```js
 ...
-ChatEngine.me.notifications.deliveredNotifications(notifications => {
-    notifications.forEach(notification => {
-        // Handle notification
-    });
-});
+ChatEngine.me.notifications.deliveredNotifications(notifications =>
+    notifications.forEach(notification => { // Handle notification }));
 ...
 ```
 
@@ -121,7 +118,7 @@ This function allow to mark single notification (sent from [Chat Engine](https:/
 ```js
 ...
 ChatEngine.on('$.ready', () => {
-    ChatEngine.me.notifications.on('$.notifications.received', notification => {
+    ChatEngine.me.notifications.on('$.notifications.received', (notification) => {
         console.log(`Received notification: ${JSON.stringify(notification.notification)}`);
         ChatEngine.me.notifications.markNotificationAsSeen(notification);
     });

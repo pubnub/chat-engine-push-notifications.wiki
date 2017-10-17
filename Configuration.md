@@ -1,0 +1,107 @@
+To be able to use this plugin, it should be configured and registered with **ChatEngine**.  
+### Install notifications plugin
+Plugin should be installed within project using next command:  
+```bash
+npm install chat-engine-notifications
+```
+### Register with ChatEngine
+Plugin is extension of **ChatEngine**'s `Me` object and it should be registered for it. In **ChatEngine** initialization code add next code:  
+```js
+import ChatEngineCore from 'chat-engine';
+import { plugin } from 'chat-engine-push-notifications';
+
+const ChatEngine = ChatEngineCore.create(
+    { publishKey: '<PubNub account publish key>', subscribeKey: '<PubNub account subscribe key>' },
+    { endpoint: `http://<local machine network address>:3000/insecure` }
+);
+
+ChatEngine.protoPlugin('Me', plugin({
+   events: ['$.invite', 'message'],
+   platforms: { ios: true, android: true }
+));
+
+```
+This is all what required to perform minimal configuration.
+#### Configuration options
+Plugin configuration object accept few options. Please check list below:   
+* `events`:
+  * type: `String[]`  
+  * required: **true**  
+
+  List of events for which push notification payload should be added.  
+  `Events` - is objects which actually sent through **PubNub** real-time network to all remote subscribers. It can be _message_ or ChatEngine's _$.invite_ request to join to chat.  
+  **Example:**
+  ```js
+  { events: ['$.invite', 'message'] }
+  ```
+* `platforms`:  
+  * type: `Object`  
+  * required: **true**  
+
+  Object should contain two keys: `apns` and `gcm`. _Boolean_ values for keys tell for which platforms push notification payload is expected. If no `formatter` function provided during configuration (or return `null`), this option will be used by **default** formatter (it can format payload for `$.invite` and `message` events).  
+  **Example:**
+  ```js
+  { platforms: { ios: true, android: false } }
+  ```  
+* `ignoredChats`:  
+  * type: `String[]`  
+  * required: **false**  
+  * default: `['#read.#feed']`  
+  
+   List of chat names for which push notifications shouldn't be created. If user send message to chat, which in this list, remote users won't receive any notifications, because notification payload won't be attached to _event_.  
+  **Example:**  
+  ```js
+  { ignoredChats: ['chat-engine'] }
+  ```  
+  In example above, even if not mentioned in array, plugin will add `#read.#feed` to this list.
+* `senderID`:  
+  * type: `String`  
+  * required: **true**  
+  
+  This is **Android only** option which require to specify identifier which is registered for application with Google Cloud Messaging or Firebase.  
+* `markAsSeen`:  
+  * type: `Boolean`  
+  * required: **false**  
+  * default: `false`  
+  
+  This option allow to configure plugin to automatically mark received notification as seen and remove it from notification center. Notification center will be updated on all user's devices which has been used with ChatEngine and this plugin.  
+  It is also possible to use provided [API](#) to manually mark received notification (but original payload of notification should be passed to this function).  
+* `formatter`:  
+  * type: `function(payload)`  
+  * required: **false**  
+  
+  This function used by plugin when it is required to format notification payload which should be added to published _event_.  
+  If function not specified, plugin will try to use formatter function provided to native module (can be set inside of native application).  
+  If no formatter provided by user from React Native and native application, plugin will use default formatter for know events: `$.invite` and `message`.  
+  
+  Formatter function should return object with `apns` and/or `gcm` keys and appropriate payload for corresponding notification provider.  
+  If formatter function return `null` - it mean what native app or default formatter should be used to create notification payload.  
+  If formatted function return `{}` - no notification payload will be added to published _event_.  
+  **Examples:**
+  ```js
+  // Example of notification formatter for both platforms.
+  { formatter: (payload) => {
+      const title = `Received '${payload.event}' from '${payload.sender}'`;
+      const targetChat = payload.chat.channel;
+      const data = payload.data;
+      return { 
+          apns: { aps: { alert: { title } }, data },
+          gcm: { notification: { title }, data } 
+      }
+  } }
+
+  // Example of notification formatter only for 'message' events and default handling of '$.invite'.
+  { formatter: (payload) => {
+      let notificationPayload = null;
+      if (payload.event !== '$.invite') {
+          const title = `Received '${payload.event}' from '${payload.sender}'`;
+          const targetChat = payload.chat.channel;
+          const data = payload.data;
+          notificationPayload = { 
+              apns: { aps: { alert: { title } }, data },
+              gcm: { notification: { title }, data } 
+          };
+      }
+      return notificationPayload;
+  } }
+  ```

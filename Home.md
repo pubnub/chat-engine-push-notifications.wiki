@@ -1,4 +1,3 @@
-# Push Notifications plugin for ChatEngine
 Plugin make it easier to enable and use notifications with ChatEngine.  
 Plugin provide bridge between ChatEngine and native application using [React Native](https://facebook.github.io/react-native/) library from Facebook.  
 Plugin's [API](#) will allow you to:  

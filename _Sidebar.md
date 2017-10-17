@@ -3,6 +3,8 @@
 * [API](api)
 * [Events handling](handle-events)
 * [Models](models)
+  * [CENotificationCategory](cenotificationcategory)
+  * [CENotificationAction](cenotificationaction)
   * [Permissions](data-objects#notification-permissions)
   * [Event](data-objects#chatengine-event-payload)
   * [Notification](data-objects#notification-payload)

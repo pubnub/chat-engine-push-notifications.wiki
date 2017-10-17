@@ -1,5 +1,14 @@
 Few object types is used within plugin and their structure will be explained here.
 
+### Notification permissions
+Object represent list of notification features which application would like to use.  
+
+| Field | Type | Optional | Description |
+|:-:|:-:|:-:|:-|
+| alert | Boolean | YES | Whether it should be allowed to present notifications on device (as bar or alert view). |  
+| badge | Boolean | YES | Whether it should be allowed to change application badge number with push notification payload or not. |  
+| sound | Boolean | YES | Whether it should be allowed to play sound on notification receive or not. |  
+
 ### ChatEngine event payload
 Object represent any _event_ which is sent or received in [Chat](https://chat-engine-docs.surge.sh/docs/Chat.html). Object contain next fields:  
 

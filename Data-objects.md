@@ -1,0 +1,38 @@
+Few object types is used within plugin and their structure will be explained here.
+
+### ChatEngine event payload
+Object represent any _event_ which is sent or received in [Chat](https://chat-engine-docs.surge.sh/docs/Chat.html). Object contain next fields:  
+
+| Field | Type | Optional | Description |
+|:-:|:-:|:-:|:-|
+| chat | [Chat](https://chat-engine-docs.surge.sh/docs/Chat.html) | NO | Object contain all information about _event_ source. |  
+| event | String | NO | Name of event which has been sent or received. |  
+| sender | String | NO | Unique name of [User](https://chat-engine-docs.surge.sh/docs/User.html) which sent this event. |  
+| data | Object | NO | Object which contain data sent along with _event_. |  
+
+### Notification payload
+Object represent received notification (which has been received by device).  
+
+| Field | Type | Optional | Description |
+|:-:|:-:|:-:|:-|
+| notification | Object | NO | Object contain original notification payload (which has been appended when _event_ has been published). |  
+| foreground | Boolean | NO | Whether notification has been received while application was in foreground or not. |
+| userInteraction | Boolean | NO | Whether notification has been delivered in response on user action with interactive notification or used it to launch application. |
+| action | [Action](data-objects#interactive-notification-action) | YES | In case if user picked action from interactive notification, it's information will be available in this property. |
+
+### Delivered notification payload
+Object represent notification which has been delivered and not disposed from notification center.  
+
+| Field | Type | Optional | Description |
+|:-:|:-:|:-:|:-|
+| date | Date | NO | Date when notification has been delivered. |  
+| data |[Notification](data-objects#notification-payload) | NO | Notification payload object. |  
+
+### Interactive notification action
+Object represent user picked action and may contain additional data (from input or provided during category registration).  
+
+| Field | Type | Optional | Description |
+|:-:|:-:|:-:|:-|
+| category | String | NO | Unique identifier of interactive notification handling category. |  
+| identifier | String | NO | Unique action identifier. |
+| response | Object | YES | Represent user input information or data which has been passed during category registration. |

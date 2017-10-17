@@ -1,14 +1,14 @@
-To be able to use this plugin, it should be configured and registered with **ChatEngine**.  
-### Install notifications plugin
-Plugin should be installed within project using next command:  
+To be able to use this plug-in, it should be configured and registered with [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
+### Install notifications plug-in
+Plug-in should be installed within project using next command:  
 ```bash
 npm install chat-engine-notifications
 ```
-### Register with ChatEngine
-Plugin is extension of **ChatEngine**'s `Me` object and it should be registered for it. In **ChatEngine** initialization code add next code:  
+### Register with Chat Engine
+Plug-in is extension of [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html)'s `Me` object and it should be registered for it. In [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) initialization code add next code:  
 ```js
 import ChatEngineCore from 'chat-engine';
-import { plugin } from 'chat-engine-notifications';
+import { plugin } from 'chat-engine-push-notifications';
 
 const ChatEngine = ChatEngineCore.create(
     { publishKey: '<PubNub account publish key>', subscribeKey: '<PubNub account subscribe key>' },
@@ -23,13 +23,14 @@ ChatEngine.protoPlugin('Me', plugin({
 ```
 This is all what required to perform minimal configuration.
 #### Configuration options
-Plugin configuration object accept few options. Please check list below:   
+Plug-in configuration object accept few options. Please check list below:   
+
 * `events`:
   * type: `String[]`  
   * required: **true**  
 
   List of events for which push notification payload should be added.  
-  `Events` - is objects which actually sent through **PubNub** real-time network to all remote subscribers. It can be _message_ or ChatEngine's _$.invite_ request to join to chat.  
+  `Events` - is objects which actually sent through **PubNub** real-time network to all remote subscribers. It can be _message_ or [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html)'s _$.invite_ request to join to chat.  
   **Example:**
   ```js
   { events: ['$.invite', 'message'] }
@@ -64,18 +65,18 @@ Plugin configuration object accept few options. Please check list below:
   * required: **false**  
   * default: `false`  
   
-  This option allow to configure plugin to automatically mark received notification as seen and remove it from notification center. Notification center will be updated on all user's devices which has been used with ChatEngine and this plugin.  
+  This option allow to configure plug-in to automatically mark received notification as seen and remove it from notification center. Notification center will be updated on all user's devices which has been used with [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) and this plugin.  
   It is also possible to use provided [API](#) to manually mark received notification (but original payload of notification should be passed to this function).  
 * `formatter`:  
-  * type: `function(payload)`  
+  * type: _function(payload: [Notification](data-objects#chatengine-event-payload))_
   * required: **false**  
   
-  This function used by plugin when it is required to format notification payload which should be added to published _event_.  
-  If function not specified, plugin will try to use formatter function provided to native module (can be set inside of native application).  
-  If no formatter provided by user from React Native and native application, plugin will use default formatter for know events: `$.invite` and `message`.  
+  This function used by plug-in when it is required to format notification payload which should be added to published _event_.  
+  If function not specified, plug-in will try to use formatter function provided to native module (can be set inside of native application).  
+  If no formatter provided by user from React Native and native application, plug-in will use default formatter for know events: `$.invite` and `message`.  
   
   Formatter function should return object with `apns` and/or `gcm` keys and appropriate payload for corresponding notification provider.  
-  If formatter function return `null` - it mean what native app or default formatter should be used to create notification payload.  
+  If formatter function return `null` - it mean what native application or default formatter should be used to create notification payload.  
   If formatted function return `{}` - no notification payload will be added to published _event_.  
   **Examples:**
   ```js

@@ -1,6 +1,6 @@
 Plugin make it easier to enable and use notifications with ChatEngine.  
 Plugin provide bridge between ChatEngine and native application using [React Native](https://facebook.github.io/react-native/) library from Facebook.  
-Plugin's [API](#) will allow you to:  
+Plugin's [API](api) will allow you to:  
 * request permissions for push notifications.
 * add categories for interactive notifications and handle user callbacks.
 * get and set application's icon badge number

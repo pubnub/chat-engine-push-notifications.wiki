@@ -107,3 +107,39 @@ ChatEngine.me.notifications.deliveredNotifications(notifications => {
 });
 ...
 ```
+
+### Mark notification as seen
+This function allow to mark single notification (sent from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html)) as `seen` on all devices where it has been delivered.
+
+`markNotificationAsSeen(notifications)`  
+
+| Parameter | Type | Required | Description |
+|:-:|:-:|:-:|:-|
+| callback  | [Notification](data-objects#notification-payload) | true | Notification which should be marked by native module as 'seen'. |  
+
+**Example:**
+```js
+...
+ChatEngine.on('$.ready', () => {
+    ChatEngine.me.notifications.on('$.notifications.received', notification => {
+        console.log(`Received notification: ${JSON.stringify(notification.notification)}`);
+        ChatEngine.me.notifications.markNotificationAsSeen(notification);
+    });
+});
+...
+```
+
+### Mark all notifications as seen
+This function allow to mark all notifications (sent from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html)) as `seen` on all devices where it has been delivered.
+
+`markAllNotificationAsSeen()`  
+
+**Example:**
+```js
+...
+
+ChatEngine.on('$.ready', () => {
+    ChatEngine.me.notifications.markAllNotificationAsSeen();
+});
+...
+```

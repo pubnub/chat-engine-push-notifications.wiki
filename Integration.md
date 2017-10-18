@@ -4,7 +4,6 @@ Also drop in chat code required and it can be downloaded from [here](https://gis
 
 1. Create new directory (in our example it will be **ReactChat**). Copy existing project into it and rename it to **ios**
   ![React Project Prepare](https://user-images.githubusercontent.com/794617/31343894-c0824a04-ad19-11e7-8727-050c3a854d52.gif)
-
 2. Create `package.json` inside of **ReactChat** with following content:  
 
   ```json
@@ -27,7 +26,6 @@ Also drop in chat code required and it can be downloaded from [here](https://gis
     }
   }
   ```
-
 3. Navigate to **ios** directory and create Podfile (or update existing) with following content:  
 
   ```ruby
@@ -49,7 +47,6 @@ Also drop in chat code required and it can be downloaded from [here](https://gis
   end
   ```
   **NOTE:** ReactNative at this moment can't be used as dynamic framework, so if there is `use_frameworks!` in `Podfile` - it should be removed.  
-
 4. Drag&Drop `MaterialIcons.ttf` from `node_modules/react-native-vector-icons/Fonts` directory into Xcode project. Add font as bundle as shown below:  
   ![Add Material Icon Font](https://user-images.githubusercontent.com/794617/31344161-803f6ef8-ad1a-11e7-9e89-6d92425c5b42.gif)  
 5. Create _dummy_ Objective-C file to make Xcode to show _Bridging header create_ request:  

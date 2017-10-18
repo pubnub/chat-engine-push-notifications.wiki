@@ -1,5 +1,6 @@
 * [Home](home)
 * [Configuration](configuration)
+* [Integration](integration)
 * [API](api)
 * [Events handling](handle-events)
 * Models

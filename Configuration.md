@@ -106,3 +106,84 @@ Plug-in configuration object accept few options. Please check list below:
       return notificationPayload;
   } }
   ```
+### Integrate with Xcode
+React Native consists from two parts: JS and native modules. Native modules is responsible for JS components layout using native components. JS code translated to native code which is used to build interface and configure layout constraints.  
+To add support into native project, CocaPods will be used. React Native contain local _podspec_ for it's components which will be used to complete integration.  
+Update (or create if doesn't exists) `Podfile` inside of **ios** folder with next content:  
+
+```ruby
+platform :ios, '10.0'
+
+target 'MyToDo' do
+    pod 'React', :path => '../node_modules/react-native', :subspecs => [
+        'Core',
+        'BatchedBridge',
+        'RCTText',
+        'RCTImage',
+        'RCTAnimation',
+        'RCTLinkingIOS',
+        'DevSupport',
+        'RCTNetwork',
+        'RCTWebSocket'
+    ]
+    pod 'Yoga', :path => '../node_modules/react-native/ReactCommon/yoga'
+    pod 'CENNotifications', :path => '../node_modules/chat-engine-notifications'
+end
+```
+**NOTE:** ReactNative at this moment can't be used as dynamic framework, so if there is `use_frameworks!` in `Podfile` - it should be removed.  
+Set of used _subspecs_ depends from number of used ReactNative components and whether they require 
+native counterpart.  
+Last command which should be run from **ios** folder root is:  
+
+```shell
+pod install
+```
+
+After installation, now it is possible to use `CENNotifications` native Objective-C library in application. To handle remote notification related events, `CENNotifications` class methods should be called:  
+
+```objc
+#import <CENNotifications/CENNotifications.h>
+
+- (void)application:(UIApplication *)application 
+  didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+    [CENNotifications application:application didRegisterForRemoteNotificationsWithDeviceToken:deviceToken];
+}
+
+- (void)application:(UIApplication *)application
+  didFailToRegisterForRemoteNotificationsWithError:(NSError *)error {
+    [CENNotifications application:application didFailToRegisterForRemoteNotificationsWithError:error];
+}
+
+- (void)application:(UIApplication *)application 
+  didReceiveRemoteNotification:(NSDictionary *)userInfo 
+        fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+    [CENNotifications application:application didReceiveRemoteNotification:userInfo 
+           fetchCompletionHandler:completionHandler];
+}
+
+- (void)application:(UIApplication *)application 
+  handleActionWithIdentifier:(NSString *)identifier 
+       forRemoteNotification:(NSDictionary *)userInfo
+           completionHandler:(void (^)(void))completionHandler {
+    [CENNotifications application:application handleActionWithIdentifier:identifier 
+            forRemoteNotification:userInfo completionHandler:completionHandler];
+}
+
+- (void)application:(UIApplication *)application 
+  handleActionWithIdentifier:(NSString *)identifier 
+       forRemoteNotification:(NSDictionary *)userInfo
+            withResponseInfo:(NSDictionary *)responseInfo completionHandler:(void (^)(void))completionHandler {
+    [CENNotifications application:application handleActionWithIdentifier:identifier 
+            forRemoteNotification:userInfo withResponseInfo:responseInfo completionHandler:completionHandler];
+}
+
+#pragma mark - Pre-iOS 10 notification delegates
+
+- (void)application:(UIApplication *)application didRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings {
+    [CENNotifications application:application didRegisterUserNotificationSettings:notificationSettings];
+}
+
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo {
+    [CENNotifications application:application didReceiveRemoteNotification:userInfo];
+}
+```

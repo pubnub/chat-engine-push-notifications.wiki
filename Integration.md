@@ -3,7 +3,7 @@ As target for our integration process used [ToDo](https://www.brunophilipe.com/b
 Also drop in chat code required and it can be downloaded from [here](https://gist.github.com/parfeon/084e509d491073055fa0f6fc3df1722e/raw/673e817b4af214c7b9b2d0761c262575f285b18c/react-chat-js.zip).  
 
 1. Create new directory (in our example it will be **ReactChat**). Copy existing project into it and rename it to **ios**
-  ![React Project Prepare](https://user-images.githubusercontent.com/794617/31343894-c0824a04-ad19-11e7-8727-050c3a854d52.gif)
+  ![React Project Prepare](https://user-images.githubusercontent.com/794617/31343894-c0824a04-ad19-11e7-8727-050c3a854d52.gif)  
 2. Create `package.json` inside of **ReactChat** with following content:  
 
   ```json

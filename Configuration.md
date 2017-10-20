@@ -177,14 +177,19 @@ After installation, now it is possible to use `CENNotifications` native Objectiv
             forRemoteNotification:userInfo withResponseInfo:responseInfo completionHandler:completionHandler];
 }
 
-- (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
-    // Don't call this CENNotifications method if this notification is expected to be presented to the user.
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center 
+       willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
+    // Don't call this CENNotifications method if this notification is expected to be presented 
+    // to the user.
     [CENNotifications userNotificationCenter:center willPresentNotification:notification
                        withCompletionHandler:completionHandler];
 }
 
-- (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)(void))completionHandler {
-    [CENNotifications userNotificationCenter:center didReceiveNotificationResponse:response withCompletionHandler:completionHandler];
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center 
+didReceiveNotificationResponse:(UNNotificationResponse *)response
+         withCompletionHandler:(void (^)(void))completionHandler {
+    [CENNotifications userNotificationCenter:center didReceiveNotificationResponse:response 
+                       withCompletionHandler:completionHandler];
 }
 
 #pragma mark - Pre-iOS 10 notification delegates

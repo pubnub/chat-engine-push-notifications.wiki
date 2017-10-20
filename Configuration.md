@@ -144,6 +144,12 @@ After installation, now it is possible to use `CENNotifications` native Objectiv
 ```objc
 #import <CENNotifications/CENNotifications.h>
 
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    [CENNotifications application:application didFinishLaunchingWithOptions:launchOptions];
+
+    return YES;
+}
+
 - (void)application:(UIApplication *)application 
   didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
     [CENNotifications application:application didRegisterForRemoteNotificationsWithDeviceToken:deviceToken];

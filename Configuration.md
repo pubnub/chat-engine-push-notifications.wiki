@@ -182,8 +182,4 @@ After installation, now it is possible to use `CENNotifications` native Objectiv
 - (void)application:(UIApplication *)application didRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings {
     [CENNotifications application:application didRegisterUserNotificationSettings:notificationSettings];
 }
-
-- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo {
-    [CENNotifications application:application didReceiveRemoteNotification:userInfo];
-}
 ```

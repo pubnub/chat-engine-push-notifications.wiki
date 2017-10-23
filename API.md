@@ -88,6 +88,19 @@ ChatEngine.me.notifications.deliverInitialNotification();
 ...
 ```
 
+### Get initial notification
+This function allow to receive notification which has been used to open application.  
+Notification will be sent along with `$.notifications.received` event.
+
+`deliverInitialNotification()`
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.deliverInitialNotification();
+...
+```
+
 ### Get list of all delivered notifications
 This function allow **asynchronously** request native module to get list of all notifications which has been sent by [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) and delivered to user's device and return them through passed _callback_ function.  
 

@@ -242,8 +242,10 @@ Now android application should be updated to support _Firebase Cloud Messaging_.
         <!-- ...... -->
     <!-- </application> -->
     ```  
+
     Entity within _Firebase defaults start/end_ allow provide Firebase with information about default notification icon and color (if not passed in notification payload of predefined format). Also it specify name of default notification channel to which notifications will be sent (if not specified in notification payload from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
     If application already has classes for `FirebaseInstanceIdService` and `FirebaseMessagingService`, then they should be modified as follows:  
+
     * To class which extends `FirebaseInstanceIdService`:  
         ```java
         @Override

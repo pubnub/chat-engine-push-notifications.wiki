@@ -200,6 +200,7 @@ With performed steps, application has been created and configured to support Fir
 Now android application should be updated to support _Firebase Cloud Messaging_.  
 1. Add downloaded `google-services.json` to application's module root directory (same directory where `src` is stored).  
 2. Modify `AndroidManifest.xml` as follow:  
+
     ```xml
     <?xml version="1.0" encoding="utf-8"?>
     <manifest xmlns:android="http://schemas.android.com/apk/res/android"

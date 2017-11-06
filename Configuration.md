@@ -101,7 +101,9 @@ Plug-in configuration object accept few options. Please check list below:
       return notificationPayload;
   } }
   ```
-### Integrate with Xcode
+### Integration into native applications
+This is continuation of [this](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126#integration-into-native-applications) manual ([Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) integration into existing application) and describe how to add notifications to [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).
+#### Integrate with Xcode
 React Native consists from two parts: JS and native modules. Native modules is responsible for JS components layout using native components. JS code translated to native code which is used to build interface and configure layout constraints.  
 To add support into native project, CocaPods will be used. React Native contain local _podspec_ for it's components which will be used to complete integration.  
 Update (or create if doesn't exists) `Podfile` inside of **ios** folder with next content:  
@@ -121,82 +123,62 @@ target 'MyToDo' do
         'RCTNetwork',
         'RCTWebSocket'
     ]
-    pod 'Yoga', :path => '../node_modules/react-native/ReactCommon/yoga'
+    pod 'yoga', :path => '../node_modules/react-native/ReactCommon/yoga'
     pod 'CENNotifications', :path => '../node_modules/chat-engine-notifications'
 end
 ```
-**NOTE:** ReactNative at this moment can't be used as dynamic framework, so if there is `use_frameworks!` in `Podfile` - it should be removed.  
-Set of used _subspecs_ depends from number of used ReactNative components and whether they require 
-native counterpart.  
 Last command which should be run from **ios** folder root is:  
 
 ```shell
 pod install
 ```
-
-After installation, now it is possible to use `CENNotifications` native Objective-C library in application. To handle remote notification related events, `CENNotifications` class methods should be called:  
+After installation, now it is possible to use `CENNotifications` native Objective-C library in application (to be able to use it with Swift it should be added to [bridging header](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126#chat-demo) created on second step).  
+Additionally project settings should be adjusted and additional _Background Mode_ selected: `Remote notifications` like shown below:  
+![Background modes: Remote notifications](https://user-images.githubusercontent.com/794617/32463080-5d1c343e-c344-11e7-9d36-294c38172e69.png)
+This will allow `seen` feature work correctly (it is possible using plugin's [API](https://github.com/pubnub/chat-engine-push-notifications/wiki/api#mark-notification-as-seen) mark particular notification as `seen` and die notification from other devices.  
+To handle remote notification related events, `CENNotifications` class methods should be called:  
 
 ```objc
 #import <CENNotifications/CENNotifications.h>
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [CENNotifications application:application didFinishLaunchingWithOptions:launchOptions];
-
-    return YES;
-}
-
-- (void)application:(UIApplication *)application 
-  didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
     [CENNotifications application:application didRegisterForRemoteNotificationsWithDeviceToken:deviceToken];
 }
 
-- (void)application:(UIApplication *)application
-  didFailToRegisterForRemoteNotificationsWithError:(NSError *)error {
+- (void)application:(UIApplication *)application didFailToRegisterForRemoteNotificationsWithError:(NSError *)error {
     [CENNotifications application:application didFailToRegisterForRemoteNotificationsWithError:error];
 }
 
-- (void)application:(UIApplication *)application 
-  didReceiveRemoteNotification:(NSDictionary *)userInfo 
-        fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
-    [CENNotifications application:application didReceiveRemoteNotification:userInfo 
-           fetchCompletionHandler:completionHandler];
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+    [CENNotifications application:application didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
 }
 
-- (void)application:(UIApplication *)application 
-  handleActionWithIdentifier:(NSString *)identifier 
-       forRemoteNotification:(NSDictionary *)userInfo
-           completionHandler:(void (^)(void))completionHandler {
-    [CENNotifications application:application handleActionWithIdentifier:identifier 
-            forRemoteNotification:userInfo completionHandler:completionHandler];
-}
-
-- (void)application:(UIApplication *)application 
-  handleActionWithIdentifier:(NSString *)identifier 
-       forRemoteNotification:(NSDictionary *)userInfo
-            withResponseInfo:(NSDictionary *)responseInfo 
-           completionHandler:(void (^)(void))completionHandler {
-    [CENNotifications application:application handleActionWithIdentifier:identifier 
-            forRemoteNotification:userInfo withResponseInfo:responseInfo 
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forRemoteNotification:(NSDictionary *)userInfo
+  completionHandler:(void (^)(void))completionHandler {
+    [CENNotifications application:application handleActionWithIdentifier:identifier forRemoteNotification:userInfo
                 completionHandler:completionHandler];
 }
 
-- (void)userNotificationCenter:(UNUserNotificationCenter *)center 
-       willPresentNotification:(UNNotification *)notification 
-         withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
-    // Don't call this CENNotifications method if this notification is expected
-    // to be presented to the user.
-    [CENNotifications userNotificationCenter:center 
-                      willPresentNotification:notification
-                       withCompletionHandler:completionHandler];
+- (void)application:(UIApplication *)application handleActionWithIdentifier:(NSString *)identifier forRemoteNotification:(NSDictionary *)userInfo
+   withResponseInfo:(NSDictionary *)responseInfo completionHandler:(void (^)(void))completionHandler {
+    [CENNotifications application:application handleActionWithIdentifier:identifier forRemoteNotification:userInfo
+                 withResponseInfo:responseInfo completionHandler:completionHandler];
 }
 
-- (void)userNotificationCenter:(UNUserNotificationCenter *)center 
-didReceiveNotificationResponse:(UNNotificationResponse *)response
-         withCompletionHandler:(void (^)(void))completionHandler {
-    [CENNotifications userNotificationCenter:center 
-              didReceiveNotificationResponse:response 
-                       withCompletionHandler:completionHandler];
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
+    if (![notification.request.content.userInfo[@"aps"][@"category"] isEqualToString:@"com.pubnub.chat-engine.invite"]) {
+        [CENNotifications userNotificationCenter:center willPresentNotification:notification
+                           withCompletionHandler:completionHandler];
+    } else {
+        completionHandler(UNNotificationPresentationOptionAlert);
+    }
 }
+
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)(void))completionHandler {
+    [CENNotifications userNotificationCenter:center didReceiveNotificationResponse:response withCompletionHandler:completionHandler];
+    completionHandler();
+}
+
 
 #pragma mark - Pre-iOS 10 notification delegates
 

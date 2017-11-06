@@ -15,7 +15,7 @@ const ChatEngine = ChatEngineCore.create(
     { endpoint: `http://<local machine network address>:3000/insecure` }
 );
 
-ChatEngine.protoPlugin('Me', plugin({
+ChatEngine.proto('Me', plugin({
    events: ['$.invite', 'message'],
    platforms: { ios: true, android: true }
 ));

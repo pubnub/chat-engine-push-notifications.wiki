@@ -196,7 +196,7 @@ Notifications for Android require sine preparations like:
 4. Follow steps to complete _Firebase Cloud Messaging_ configuration.
 5. Navigate to _General_ tab and download `google-services.json` file.
 With performed steps, application has been created and configured to support Firebase Cloud Messaging.  
-<br/>
+
 Now android application should be updated to support _Firebase Cloud Messaging_.  
 1. Add downloaded `google-services.json` to application's module root directory (same directory where `src` is stored).  
 2. Modify `AndroidManifest.xml` as follow:  

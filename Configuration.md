@@ -195,4 +195,65 @@ Notifications for Android require sine preparations like:
 3. Pick _Cloud Messaging_ tab.
 4. Follow steps to complete _Firebase Cloud Messaging_ configuration.
 5. Navigate to _General_ tab and download `google-services.json` file.
-With performed steps, application has been created and configured to support Firebase Cloud Messaging
+With performed steps, application has been created and configured to support Firebase Cloud Messaging.  
+<br/>
+Now android application should be updated to support _Firebase Cloud Messaging_.  
+1. Add downloaded `google-services.json` to application's module root directory (same directory where `src` is stored).  
+2. Modify `AndroidManifest.xml` as follow:  
+    ```xml
+    <?xml version="1.0" encoding="utf-8"?>
+    <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        package="pubnub.com.helloworld" >
+    <!-- ...... -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- ...... -->
+    <!-- <application android:name=".ChatApplication" ... -->
+        <!-- Firebase defaults [start] -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/ic_launcher" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/colorAccent" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="default_notification_channel_id"/>
+        <!-- Firebase defaults [end] -->
+
+        <!-- ...... -->
+        <receiver android:name="com.pubnub.cennotifications.modules.CENNotificationsBroadcastListener">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.pubnub.cennotifications.NOTIFICATION_DELETED" />
+            </intent-filter>
+        </receiver>
+        
+        <service android:name="com.pubnub.cennotifications.modules.CENNotificationsMessagingService">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+
+        <service android:name="com.pubnub.cennotifications.modules.CENNotificationsInstanceIDListenerService">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT"/>
+            </intent-filter>
+        </service>
+        <!-- ...... -->
+    <!-- </application> -->
+    ```  
+    Entity within _Firebase defaults start/end_ allow provide Firebase with information about default notification icon and color (if not passed in notification payload of predefined format). Also it specify name of default notification channel to which notifications will be sent (if not specified in notification payload from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
+    If application already has classes for `FirebaseInstanceIdService` and `FirebaseMessagingService`, then they should be modified as follows:  
+    * To class which extends `FirebaseInstanceIdService`:  
+        ```java
+        @Override
+        public void onTokenRefresh() {
+            /// ...
+            CENNotificationsHelper.storeRegistrationToken(this, registrationToken);
+            CENNotifications.onRegistrationComplete(this, registrationToken);
+            /// ...
+        ```  
+        This will allow to handle changes in device's registration token which is used to receive notifications from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) chats.
+    * To class which extends `FirebaseMessagingService`:
+        ```java
+        ```

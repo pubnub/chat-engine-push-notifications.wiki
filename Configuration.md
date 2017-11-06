@@ -54,12 +54,7 @@ Plug-in configuration object accept few options. Please check list below:
   ```js
   { ignoredChats: ['chat-engine'] }
   ```  
-  In example above, even if not mentioned in array, plugin will add `#read.#feed` to this list.
-* `senderID`:  
-  * type: `String`  
-  * required: **true**  
-  
-  This is **Android only** option which require to specify identifier which is registered for application with Google Cloud Messaging or Firebase.  
+  In example above, even if not mentioned in array, plugin will add `#read.#feed` to this list.  
 * `markAsSeen`:  
   * type: `Boolean`  
   * required: **false**  

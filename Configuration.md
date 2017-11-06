@@ -190,4 +190,9 @@ To handle remote notification related events, `CENNotifications` class methods s
 Notifications for Android require sine preparations like: 
 1. Register application in [Firebase Console](https://console.firebase.google.com)
 2. Navigate to new/existing application and click on _Project settings_  
-   ![Project settings](https://user-images.githubusercontent.com/794617/32465318-c932abf6-c34b-11e7-9756-3e92dc762640.png)
+   ![Project settings](https://user-images.githubusercontent.com/794617/32465318-c932abf6-c34b-11e7-9756-3e92dc762640.png)  
+    <br/>
+3. Pick _Cloud Messaging_ tab.
+4. Follow steps to complete _Firebase Cloud Messaging_ configuration.
+5. Navigate to _General_ tab and download `google-services.json` file.
+With performed steps, application has been created and configured to support Firebase Cloud Messaging

@@ -102,8 +102,9 @@ Plug-in configuration object accept few options. Please check list below:
   } }
   ```
 ### Integration into native applications
-This is continuation of [this](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126#integration-into-native-applications) manual ([Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) integration into existing application) and describe how to add notifications to [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).
-#### Integrate with Xcode
+This is continuation of [this](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126#integration-into-native-applications) manual ([Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) integration into existing application) and describe how to add notifications to [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
+
+#### Integrate with iOS application
 React Native consists from two parts: JS and native modules. Native modules is responsible for JS components layout using native components. JS code translated to native code which is used to build interface and configure layout constraints.  
 To add support into native project, CocaPods will be used. React Native contain local _podspec_ for it's components which will be used to complete integration.  
 Update (or create if doesn't exists) `Podfile` inside of **ios** folder with next content:  
@@ -134,7 +135,7 @@ pod install
 ```
 After installation, now it is possible to use `CENNotifications` native Objective-C library in application (to be able to use it with Swift it should be added to [bridging header](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126#chat-demo) created on second step).  
 Additionally project settings should be adjusted and additional _Background Mode_ selected: `Remote notifications` like shown below:  
-![Background modes: Remote notifications](https://user-images.githubusercontent.com/794617/32463080-5d1c343e-c344-11e7-9d36-294c38172e69.png)
+![Background modes: Remote notifications](https://user-images.githubusercontent.com/794617/32463257-f31b0a50-c344-11e7-980b-9da854163e9d.png)
 This will allow `seen` feature work correctly (it is possible using plugin's [API](https://github.com/pubnub/chat-engine-push-notifications/wiki/api#mark-notification-as-seen) mark particular notification as `seen` and die notification from other devices.  
 To handle remote notification related events, `CENNotifications` class methods should be called:  
 
@@ -186,3 +187,5 @@ To handle remote notification related events, `CENNotifications` class methods s
     [CENNotifications application:application didRegisterUserNotificationSettings:notificationSettings];
 }
 ```
+
+#### Integrate with Android application

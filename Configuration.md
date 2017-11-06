@@ -187,7 +187,7 @@ To handle remote notification related events, `CENNotifications` class methods s
 ```
 
 #### Integrate with Android application  
-Notifications for Android require sine preparations like: 
+Notifications for Android require sine preparations like:  
 1. Register application in [Firebase Console](https://console.firebase.google.com)
 2. Navigate to new/existing application and click on _Project settings_  
    ![Project settings](https://user-images.githubusercontent.com/794617/32465318-c932abf6-c34b-11e7-9756-3e92dc762640.png)  

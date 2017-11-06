@@ -105,8 +105,6 @@ Plug-in configuration object accept few options. Please check list below:
 This is continuation of [this](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126#integration-into-native-applications) manual ([Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) integration into existing application) and describe how to add notifications to [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
 
 #### Integrate with iOS application
-React Native consists from two parts: JS and native modules. Native modules is responsible for JS components layout using native components. JS code translated to native code which is used to build interface and configure layout constraints.  
-To add support into native project, CocaPods will be used. React Native contain local _podspec_ for it's components which will be used to complete integration.  
 Update (or create if doesn't exists) `Podfile` inside of **ios** folder with next content:  
 
 ```ruby
@@ -188,4 +186,8 @@ To handle remote notification related events, `CENNotifications` class methods s
 }
 ```
 
-#### Integrate with Android application
+#### Integrate with Android application  
+Notifications for Android require sine preparations like: 
+1. Register application in [Firebase Console](https://console.firebase.google.com)
+2. Navigate to new/existing application and click on _Project settings_  
+   ![Project settings](https://user-images.githubusercontent.com/794617/32465318-c932abf6-c34b-11e7-9756-3e92dc762640.png)

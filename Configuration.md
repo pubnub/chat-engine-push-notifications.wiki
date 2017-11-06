@@ -259,4 +259,10 @@ Now android application should be updated to support _Firebase Cloud Messaging_.
         This will allow to handle changes in device's registration token which is used to receive notifications from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) chats.
     * To class which extends `FirebaseMessagingService`:
         ```java
+        @Override
+        public void onMessageReceived(RemoteMessage remoteMessage) {
+            /// ...
+            CENNotifications.onNotification(this, remoteMessage, null);
+            /// ...
+        }
         ```

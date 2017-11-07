@@ -1,7 +1,7 @@
 * [Home](home)
 * [Configuration](configuration)
 * [Integration](integration)
-* [Push Notification Formatting](Notification formatting)
+* [Push Notification Formatting](Notification-formatting)
 * [API](api)
 * [Events handling](handle-events)
 * Models

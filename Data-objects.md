@@ -53,9 +53,11 @@ Object represent Android Notification Channel instance.
 |:-:|:-:|:-:|:-|
 | id | String | NO | Unique identifier of notification channel. |  
 | name | String | NO | Displayable notification channel name. |
-| importance | String | YES | Notification layout importance.<br/><br/>**Options:** `importanceNone`, `importanceMin`, `importanceMin`, `importanceHigh` and `importanceDefault`<br/><br/>**Default:** `importanceHigh` |
+| importance | String | YES | Notification layout importance.<br/><br/>**Options (using `NativeModules.CENNotifications`):** `CENNotifications.IMPORTANCE_NONE`, `CENNotifications.IMPORTANCE_MIN`, `CENNotifications.IMPORTANCE_LOW`, `CENNotifications.IMPORTANCE_HIGH` and `CENNotifications.IMPORTANCE_DEFAULT`<br/><br/>**Default:** `CENNotifications.IMPORTANCE_HIGH` |
 | vibration | Boolean | YES | Whether device should vibrate upon notification receive.<br/><br/>**Default:** `true` |
 | vibrationPattern | Number[] | YES | Sequence of timings for vibration and silence periods.<br/><br/>**Default:** `[1000]` (vibrate once for one second) |
 | lights | Boolean | YES | Whether lights should be used on devices which support this feature.<br/><br/>**Default:** `true` |
 | lightColor | String | YES | Specify color which should be used in HEX format.<br/><br/>**Default:** `#00FF00` |
-| sound | String | YES | Name of sound file from assets which should be played upon notification receive. |
+| sound | String | YES | Name of sound file from assets which should be played upon notification receive. |  
+
+Please refer to [this](https://developer.android.com/reference/android/app/NotificationChannel.html) documentation to get more information about notification channels.

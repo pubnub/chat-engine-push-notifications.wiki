@@ -157,3 +157,40 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * default: `highPriority`  
   
   Notification layout priority. It can be set to one of: `minPriority`, `lowPriority`, `highPriority`, `maxPriority` and `defaultPriority`  
+* `progress`  
+  * type: `Number[]`  
+  * required: **false**  
+  
+  Three component array of numbers which respecting order specify: max (maximum progress scale value), progress (current progress value), indeterminate (**1** if progress should be shown as _indeterminate_).
+* `showWhen`  
+  * type: `Boolean`
+  * required: **false**  
+
+  Sets whether `setWhen` timestamp is shown on notification or not.  
+* `smallIcon`  
+  * type: `String`  
+  * required: **false**  
+  * default: `ic_notification` or `ic_launcher`  
+  
+  Name of icon which should be shown on the top left corner of notification.  
+* `sound`  
+  * type: `String`
+  * required: **false**  
+  
+  Name of audio file which should be played when notification received.  
+* `subText`  
+  * type: `String`
+  * required: **false**  
+
+  Text which is shown in notification header and may contain information like: name of chat from which notification has been received or name of user which sent message.  
+* `ticker`
+  * type: `String`  
+  * required: **false**  
+  
+  Message which is shown right in status bar upon notification receive.  
+* `usesChronometer`  
+  * type: `Boolean`  
+  * required: **false**  
+  * default: `false`
+  
+  Whether value from `when` field should be shown as _chronometer_ or not.

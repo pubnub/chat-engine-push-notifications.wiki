@@ -1,6 +1,7 @@
 If custom formatter provided, it is possible to customize how notification will be presented to the user on iOS and/or Android device.  
 Payload which returned from formatter should contain keys (for required platforms): `apns` and/or `gcm`.  
 Each platform has own requirements for notification payload content.  
+
 **NOTE:** Notification payload will contain additional object for each platform from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) under `cepayload` which will be stored in `apns` root and `gcm.data` objects.  
 
 #### `apns` payload keys
@@ -66,3 +67,44 @@ Each platform has own requirements for notification payload content.
   * required: **false**  
   
   Unique name for notification handling category which can be used by system to provide actions for user. Categories registered along with requested permissions with [this](api#request-permissions-to-use-push-notifications) API.  
+  
+For more information about notification payload for Apple's push notification service please read [this](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CreatingtheNotificationPayload.html) documentation.  
+
+#### `gcm` payload keys
+It is better to use `data` notifications, because this is the only way properly configure notification which should be shown to the user.  
+Next is the list of keys which can be stored in `gcm.data` object:  
+
+* `contentTitle`
+  * type: `String`
+  * required: **true**  
+
+  It should be quick explanation of reason why this notification has been sent. Shown in bold above notification `contentText ` message.  
+* `contentText`
+  * type: `String`
+  * required: **true**  
+
+  Notification message content.  
+* `badge`  
+  * type: `Number`
+  * required: **false**
+  
+  Value which should be shown on application's icon badge when notification will be received by user's device.  
+* `autoCancel`  
+  * type: `Boolean`
+  * required: **false**  
+  * default: **true**
+  
+  Whether notification should automatically disappear from notification center or not.
+* `click_action`  
+  * type: `String`
+  * required: **false**
+  * default: launcher activity class name  
+  
+  Name of activity, which should be presented after user tap on notification. Name should be composed relatively to package name (`com.company.app`): `<path-to-class>.<activity-class-name>`.  
+  If default or custom activities is used for navigation from notification, next code should be added to them to forward user action back to this plugin:  
+  ```java
+  @Override
+  public void onNewIntent(Intent intent) {
+      CENNotifications.onNotification(this, intent, null);
+  }
+  ```

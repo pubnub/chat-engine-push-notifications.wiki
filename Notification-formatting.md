@@ -258,24 +258,35 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * `CENNotifications.VISIBILITY_SECRET` - do not reveal any part of this notification on a secure lockscreen.
 * `badgeIconType`
   * type: `Number`
-  * required: **false**
+  * required: **false**  
   
   Sets which icon to display as a badge for this notification. Available options (using `NativeModules.CENNotifications`):  
-  * `CENNotifications.BADGE_ICON_NONE` - If this notification is being shown as a badge, always show as a number.
-  * `CENNotifications.VISIBILITY_PUBLIC` - show this notification in its entirety on all lockscreens.
-  * `CENNotifications.VISIBILITY_SECRET` - do not reveal any part of this notification on a secure lockscreen.
+  * `CENNotifications.BADGE_ICON_NONE` - if notification is being shown as a badge, always show as a number.
+  * `CENNotifications.BADGE_ICON_SMALL` - if notification is being shown as a badge, use the `smallIcon` to represent this notification.
+  * `CENNotifications.BADGE_ICON_LARGE` - if this notification is being shown as a badge, use the `largeIcon` to represent this notification.
 * `channelId`
   * type: `String`
-  * required: **false**
+  * required: **false**  
+  
+  Unique identifier of notification channel which should be used to present notification to user.  
 * `colorized`
   * type: `Boolean`
-  * required: **false**
+  * required: **false**  
+  
+  Set whether this notification should be colorized.
 * `groupAlertBehavior`
   * type: `Number`
-  * required: **false**
+  * required: **false**  
+  
+  Sets which icon to display as a badge for this notification. Available options (using `NativeModules.CENNotifications`):  
+  * `CENNotifications.GROUP_ALERT_ALL` - all notifications in a group with sound or vibration ought to make sound or vibrate.
+  * `CENNotifications.GROUP_ALERT_CHILDREN` - summary notification in a group should be silenced.
+  * `CENNotifications.GROUP_ALERT_SUMMARY` - all children notification in a group should be silenced.
 * `settingsText`
   * type: `String`
   * required: **false**
+  
+  Text that will appear as a link to your application's settings.
 * `collapse_key`
   * type: `String`
   * required: **false**

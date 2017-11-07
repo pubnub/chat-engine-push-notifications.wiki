@@ -1,129 +1,385 @@
-# Integration into existing iOS project
-As target for our integration process used [ToDo](https://www.brunophilipe.com/blog/articles/swift-tutorial-mytodo/) application from this tutorial.  
-Also drop in chat code required and it can be downloaded from [here](https://gist.github.com/parfeon/084e509d491073055fa0f6fc3df1722e/raw/673e817b4af214c7b9b2d0761c262575f285b18c/react-chat-js.zip).  
+[Chat Engine](https://github.com/pubnub/chat-engine) is object oriented event emitter based framework for building chat applications in Javascript. 
+But it is possible to integrate it into native iOS and Android applications using Facebook's [React Native](https://facebook.github.io/react-native/).
+[React Native](https://facebook.github.io/react-native/) make it possible to use native _JavaScript_ and _Node_ modules within native application.  
+This document covers [Chat Engine](https://github.com/pubnub/chat-engine) integration into existing [iOS](https://www.brunophilipe.com/blog/downloads/MyToDo.zip) (from [this](https://www.brunophilipe.com/blog/articles/swift-tutorial-mytodo/) tutorial) 
+and [Android](https://github.com/parfeon/android-hello-world/archive/master.zip) projects.  
 
-1. Create new directory (in our example it will be **ReactChat**). Copy existing project into it and rename it to **ios**
-  ![React Project Prepare](https://user-images.githubusercontent.com/794617/31343894-c0824a04-ad19-11e7-8727-050c3a854d52.gif)  
+Table of content:  
+  * [Create React Native project](#create-react-native-project)  
+  * [Chat Engine server](#chat-engine-server)  
+  * [Integration into native applications](#integration-into-native-applications)  
+    * [iOS](#integration-into-ios-application)  
+      * [Chat demo](#chat-demo)
+      + [Standalone](#standalone)
+    * [Android](#integration-into-android-application)  
+      * [Chat demo](#chat-demo-1)
+      + [Standalone](#standalone-1)
+
+## Create React Native project
+It is required to follow [React Native](https://facebook.github.io/react-native/)'s pre-requirements for project structure. Known structure allow it 
+to run development deployment server (good for application development) and packager launch (when time will come to release or test on Android device).  
+1. Create new directory (in our example it will be **ReactChat**). Copy/unzip existing projects into it. Rename folders:   
+   * `MyToDo` -> **ios**  
+   * `android-hello-work-master` -> **android**  
+     
+    ![prepare-react-native-project-structure](https://user-images.githubusercontent.com/794617/31861228-39896410-b732-11e7-8c4b-8d8f3d4e598b.gif)  
+    <br/>
 2. Create `package.json` inside of **ReactChat** with following content:  
-
     ```json
     {
-      "name": "ReactChat",
-      "version": "1.0.0",
-      "private": true,
-      "scripts": {
-        "start": "node node_modules/react-native/local-cli/cli.js start"
-      },
-      "dependencies": {
-        "chat-engine": "^0.6.0",
-        "chat-engine-gravatar": "0.0.7",
-        "chat-engine-react-native": "0.0.4",
-        "chat-engine-typing-indicator": "0.0.8",
-        "react": "16.0.0-alpha.12",
-        "react-native": "^0.48.4",
-        "react-native-vector-icons": "^4.4.0",
-        "react-navigation": "^1.0.0-beta.13"
-      }
+        "name": "ReactChat",
+        "version": "1.0.0",
+        "private": true,
+        "scripts": {
+            "start": "node node_modules/react-native/local-cli/cli.js start"
+        },
+        "dependencies": {
+            "chat-engine": "0.6.x",
+            "chat-engine-react-native": "0.0.8",
+            "chat-engine-typing-indicator": "0.0.8",
+            "react": "^16.0.0-beta.5",
+            "react-native": "^0.49.3",
+            "react-native-vector-icons": "^4.4.2",
+            "react-navigation": "^1.0.0-beta.15"
+        }
     }
     ```  
-3. Navigate to **ios** directory and create Podfile (or update existing) with following content:  
+    `dependencies` also contain few packets which is required only for this example (used by demo application code). They are: 
+    `chat-engine-react-native` (messages list and chat input field components), `chat-engine-typing-indicator` ([Chat Engine](https://github.com/pubnub/chat-engine) 
+    plugin which allow to send events related to user typing), `react-native-vector-icons` (send button icon) and `react-navigation` (navigation 
+    controller stack imitation).
+3. Install [Chat Engine](https://github.com/pubnub/chat-engine) and [React Native](https://facebook.github.io/react-native/) with all dependencies 
+which is required for their proper operation. Run following command from **ReactChat** directory using terminal:  
+    ```shell
+    npm install 
+    ```
+4. Copy [React Native](https://facebook.github.io/react-native/) demo application into **ReactChat**.  
+    ![copy-react-native-chat-sources](https://user-images.githubusercontent.com/794617/31861979-f3363292-b73e-11e7-8096-0777ebb9e357.gif)  
+    <br/>
+5. Using favorite text/scripts editor modify `src/application.js` from this directory:  
+    ```js
+    const ChatEngine = ChatEngineCore.create({
+      publishKey: '<publish-key>',
+      subscribeKey: '<subscribe-key>'
+    }, { endpoint: 'http://<server host network address>:3000/insecure' });
+    ```
+    Replace placeholders with keys from PubNub [account](https://admin.pubnub.com).  
+    `server host network address` - network address (not _localhost_ or _127.0.0.1_ but one which is shown in system's network settings) of machine 
+    which will be host for this [server](#chat-engine-server).
+6. Run [React Native](https://facebook.github.io/react-native/) deployment server (if standalone solution not required at this moment):  
+    ```bash
+    npm start
+    ```
 
+## Chat Engine server
+**NOTE:** _This section required while `server.js` functionality not completely migrated to [PubNub Functions](https://www.pubnub.com/products/functions/)_.  
+[Chat Engine](https://github.com/pubnub/chat-engine) at this moment require to launch `server.js` which handle chat creation (and PAM if required) to 
+manage new users and chat creation.  
+Before launch, `server.js` should be patched with _publish_, _subscribe_ and _secret_ keys which has been provided after registration on [admin](https://admin.pubnub.com)
+portal.  
+Follow next steps to patch and run [Chat Engine](https://github.com/pubnub/chat-engine) server:  
+1. From **ReactChat** directory navigate to `node_modules/chat-engine`:  
+    ```bash
+    cd node_modules/chat-engine
+    ```
+2. Using favorite text/scripts editor modify `server.js` from this directory:  
+    ```js
+    let pubnub = new PubNub({
+        publishKey: '<publish-key>',
+        subscribeKey: '<subscribe-key>',
+        secretKey: '<secret-key>'
+    });
+    ```
+    Replace placeholders with keys from PubNub [account](https://admin.pubnub.com).
+3. Install `server.js` dependency:  
+    ```bash
+    npm install express
+    ```
+4. Run `server.js`:  
+    ```bash
+    npm start
+    ```  
+
+## Integration into native applications
+To be able to use native _JavaScript_ and _Node_ modules in native applications, they should be modified to include [React Native](https://facebook.github.io/react-native/)
+components on native application language. Integration mostly automated by `CocoaPods` and `Gradle` and only fonts (for demo application) will be copied manually.  
+This section also will include steps which will allow to show demo application chat view from native application. Section split into two sub-sections for iOS and Android.  
+After React Native project [setup](#create-react-native-project) and chat server [setup](#chat-engine-server) will be completed, integration can be 
+proceeded with native applications.    
+
+### Integration into iOS application
+[Chat Engine](https://github.com/pubnub/chat-engine) can be integrated into iOS application with following steps:  
+1. Navigate to **ios** directory and create `Podfile` (or update existing) with following content:  
     ```ruby
     platform :ios, '10.0'
-  
+
     target 'MyToDo' do
         pod 'React', :path => '../node_modules/react-native', :subspecs => [
-          'Core',
-          'BatchedBridge',
-          'RCTText',
-          'RCTImage',
-          'RCTAnimation',
-          'RCTLinkingIOS',
-          'DevSupport',
-          'RCTNetwork',
-          'RCTWebSocket'
+            'Core',
+            'BatchedBridge',
+            'RCTText',
+            'RCTImage',
+            'RCTAnimation',
+            'RCTLinkingIOS',
+            'DevSupport',
+            'RCTNetwork',
+            'RCTWebSocket'
         ]
         pod 'yoga', :path => '../node_modules/react-native/ReactCommon/yoga'
     end
-    ```  
-    **NOTE:** ReactNative at this moment can't be used as dynamic framework, so if there is `use_frameworks!` in `Podfile` - it should be removed.  
-4. Drag&Drop `MaterialIcons.ttf` from `node_modules/react-native-vector-icons/Fonts` directory into Xcode project. Add font as bundle as shown below:  
-    ![Add Material Icon Font](https://user-images.githubusercontent.com/794617/31344161-803f6ef8-ad1a-11e7-9e89-6d92425c5b42.gif)  
-5. Create _dummy_ Objective-C file to make Xcode to show _Bridging header create_ request:  
-    ![Bridging Header Create](https://user-images.githubusercontent.com/794617/31344197-a797ccd4-ad1a-11e7-8351-f94c44f9ed64.gif)  
-6. Update `MyToDo-Bridging-Header.h` with following code:  
+    ```
+    **NOTE:** [React Native](https://facebook.github.io/react-native/) at this moment can't be used as dynamic framework, so if there is `use_frameworks!` 
+    in `Podfile` - it should be removed.  
+2. Call following command from **ios** directory to install `CocoaPods` dependencies:  
+    ```bash
+    pod install
+    ```
+
+#### Chat demo
+Next steps describe how to add action into existing iOS application which will present view controller with chat powered by [Chat Engine](https://github.com/pubnub/chat-engine) 
+and [React Native](https://facebook.github.io/react-native/) (to render it):  
+1. Drag&Drop `MaterialIcons.ttf` from `node_modules/react-native-vector-icons/Fonts` directory into Xcode project.  
+    ![add-font-to-ios-project](https://user-images.githubusercontent.com/794617/31862576-df1dab5a-b748-11e7-8be0-a998b47d1c7f.gif)  
+    <br/>
+2. Create _bridging header_ with following content:  
     ```objc
     #import <React/RCTRootView.h>
+    ```
+    Here is steps to create _bridging header_:  
+    ![add-bridging-header](https://user-images.githubusercontent.com/794617/31862745-bcc55820-b74b-11e7-8670-33efc7a738f0.gif)  
+    <br/>
+3. Create `ChatViewController.swift` with following content:  
+    ```swift
+    import UIKit
+    
+    class ChatViewController: UIViewController {
+        override func loadView() {
+            self.view = RCTRootView.init(bundleURL: URL.init(string: "http://<host network address>:8081/index.ios.bundle?platform=ios"),
+                                         moduleName: "ChatApplication",
+                                         initialProperties: [:],
+                                         launchOptions: [:])
+        }
+    }
     ```  
-7. Create `ChatViewController.swift` with following content:  
+    `host network address` - network address (not _localhost_ or _127.0.0.1_ but one which is shown in system's network settings) of machine 
+    which will be host for [React Native](https://facebook.github.io/react-native/) deployment server.  
+    ![create-chat-view-controller-class](https://user-images.githubusercontent.com/794617/31864609-bf23ee02-b768-11e7-84a7-5b49dabca9a7.gif)  
+    <br/>
+4. Add interface for chat view controller as follows:  
+    ![create-chat-view-controller](https://user-images.githubusercontent.com/794617/31864799-ae6cbcde-b76c-11e7-994d-632f85356692.gif)  
+    <br/>
+5. Add navigation bar button with action to open Chat view controller:  
+    ![add-bar-button-with-action](https://user-images.githubusercontent.com/794617/31864857-ad80cfd0-b76d-11e7-8691-294e9fc8dab8.gif)  
+    <br/>
+6. Build application on device or simulator: `Cmd+R`  
+7. If application has been launched with use of [React Native](https://facebook.github.io/react-native/) deployment server (not [standalone](#standalone) solution) 
+it is suggested after launch to open developer menu: **shake** _real device_ or hit `Cmd+D` for simulator.  
+   From opened menu pick `Enable Live Reload` - this will make [React Native](https://facebook.github.io/react-native/) deployment server notify 
+   clients about change in JS files and will cause application re-render.
+   `Reload` - forcefully reload [React Native](https://facebook.github.io/react-native/) application interface.
+
+##### Standalone
+To make it possible for device to tun application with [React Native](https://facebook.github.io/react-native/) in it, code bundle should be created 
+and embedded into application. Following steps describe this process:  
+1. Generate bundle by calling next command from **ReactChat** directory in _Terminal_:  
+    ```bash
+    react-native bundle --platform ios --max-workers 24 --dev true \
+      --entry-file index.ios.js \
+      --bundle-output ios/main.jsbundle --assets-dest ios
+    ```
+    Resulting file will be stored in ios project directory here `ios/main.jsbundle`.  
+    **NOTE:** _Be patient, this command may require a lot of time to complete_.  
+    **NOTE:** At this moment [React Native](https://facebook.github.io/react-native/)'s bundler use code minification in case if `--dev` is set to 
+    `false` - this affect [Chat Engine](https://github.com/pubnub/chat-engine) code (because of minification part of it doesn't work as expected).
+2. Drag&Drop `main.jsbundle` from `ios` directory into Xcode project.   
+    ![add-jsbundle-to-project](https://user-images.githubusercontent.com/794617/31867336-6bc39b26-b796-11e7-9f48-29b233858deb.gif)  
+    <br/>
+3. Change code in `ChatViewController.swift` to load [React Native](https://facebook.github.io/react-native/) application from embedded _jsbundle_:  
     ```swift
     class ChatViewController: UIViewController {
         override func loadView() {
-            self.view = RCTRootView.init(bundleURL: URL.init(string: "http://<ip-address>:8081/index.ios.bundle?platform=ios"),
+            let jsCodeLocation = Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+            self.view = RCTRootView.init(bundleURL: jsCodeLocation,
                                          moduleName: "ChatApplication",
                                          initialProperties: [:],
                                          launchOptions: [:])
         }
     }
     ```
-    Where _<ip-address>_ is local machine IP address (since it will run react mative development server):  
-    ![Chat View Controller class create](https://user-images.githubusercontent.com/794617/31344350-1d2979de-ad1b-11e7-8dfe-53a30415d66f.gif)  
-8. Add view controller in main application interface file:  
-    ![Add View Controller Interface](https://user-images.githubusercontent.com/794617/31344400-432530ba-ad1b-11e7-95bc-d974c028576e.gif)  
-9. Add navigation button which will open Chat view controller as follow:  
-    ![Add Navigation button](https://user-images.githubusercontent.com/794617/31344455-679f7aa4-ad1b-11e7-8b4c-994a318962f9.gif)  
-10. Add navigation button action to present Chat view controller:  
-    ![Present Modally action add](https://user-images.githubusercontent.com/794617/31344486-84e76a72-ad1b-11e7-9721-2d7081393c22.gif)  
-11. Specify view controller's class as follow:  
-    ![react-interface-set-view-controller-class](https://user-images.githubusercontent.com/794617/31344517-9e184110-ad1b-11e7-87de-0bf33bda4da1.gif)  
-12. Adding demo React Native chat code from `react-chat-js.zip`:  
-    ![Copy React Chat example code](https://user-images.githubusercontent.com/794617/31344660-020bbddc-ad1c-11e7-90be-b3bb1e492b5f.gif)  
-13. Specify PubNub account keys in `index.ios.js` and replace _<ip-address>_ with local machine address as follow:  
-    ![react-change-account-keys](https://user-images.githubusercontent.com/794617/31344721-2857aabe-ad1c-11e7-9be7-16f5247c1f8b.gif)  
-14. Replace _publish_, _subscribe_ and _secret_ keys in `node_modules/chat-engine/server.js`
-15. Install chat debug server components and launch. Navigate to `node_modules/chat-engine` and run next commands:  
-    ```bash
-    npm install express
-    npm start
-    ```
-    ![Start Chat Engine server](https://user-images.githubusercontent.com/794617/31347948-bcb3abfe-ad26-11e7-95f3-3075fbb1d7a5.gif)  
-16. Launch ReactNative development server in separate _Terminal_ tab from **ReactChat** folder:  
-    ```bash
-    npm start
-    ```
-    ![Start ReactNative server](https://user-images.githubusercontent.com/794617/31347996-df3f9264-ad26-11e7-93b1-b670025c2262.gif)
-17. Last step is to build and run application in Xcode: `Cmd+R`.  
 
-# Example
-This is short demo of application which is built using this tutorial:  
-![Demo](https://user-images.githubusercontent.com/794617/31348055-0ea9df8c-ad27-11e7-977b-7dd4312568f4.gif)
-
-# Standalone
-To make it possible for device to run application with ReactNative views in it with out launching development server, few changed should be done.  
-## Bundle generation
-ReactNative has command-line utility which allow to merge all JS files into single file which can be bundled with application.  
-To create this file, next command should be performed from **ReactChat** directory in _Terminal_:  
-```bash
-react-native bundle --entry-file index.ios.js --platform ios --dev false --bundle-output ios/main.jsbundle --assets-dest ios --verbose --reset-cache --max-workers 16
-```
-Resulting file will be stored in **ios** project directory here `ios/main.jsbundle`.
-**NOTE:** Be patient, this command may require a lot of time to complete.
-## Adding bundle to application
-Drag&drop resulting `main.jsbundle` into Xcode project as follows:  
-![Bundle Addition](https://user-images.githubusercontent.com/794617/31459052-9da6c5f2-aeca-11e7-8f2f-8122f480a90e.gif)
-## Changing chat view controller
-To load from bundle, code in `ChatViewController.swift` should be updated as follows:  
-```swift
-class ChatViewController: UIViewController {
-    override func loadView() {
-        let jsCodeLocation = Bundle.main.url(forResource: "main", withExtension: "jsbundle")
-        self.view = RCTRootView.init(bundleURL: jsCodeLocation,
-                                     moduleName: "ChatApplication",
-                                     initialProperties: [:],
-                                     launchOptions: [:])
+### Integration into Android application
+[Chat Engine](https://github.com/pubnub/chat-engine) can be integrated into Android application with following steps:  
+1. Navigate to **android** directory and create `local.properties` (if not exists) with following content:  
+    ```
+    sdk.dir=/Users/<current-user>/Library/Android/sdk
+    ```
+    This file provide information about Android SDK location, so it can be used with project.  
+2.  Open project's Gradle build configuration `build.gradle` and add local Maven repository for all projects:  
+    ```java
+    allprojects {
+        repositories {
+            // ...
+            maven {
+                url "$rootDir/../node_modules/react-native/android"
+            }
+            // ...
+        }
     }
-}
+    ```
+3. Open module's Gradle build configuration `app/build.gradle` and add dependency against `react-native` module:  
+    ```java
+    android {
+        // ...
+        splits {
+            abi {
+                reset()
+                enable true
+                universalApk false  // If true, also generate a universal APK
+                include "armeabi-v7a", "x86"
+            }
+        }
+        // ...
+    }
+    
+    dependencies {
+        // ...
+        compile "com.facebook.react:react-native:+"
+    }
+    ```
+4. Make sure to sync Gradle after each build configuration will be changed.  
 
-```
+#### Chat demo
+Next steps describe how to add action into existing iOS application which will present view controller with chat powered by [Chat Engine](https://github.com/pubnub/chat-engine) 
+and [React Native](https://facebook.github.io/react-native/) (to render it):  
+1. Copy `MaterialIcons.ttf` from `node_modules/react-native-vector-icons/Fonts` directory into font assets:    
+    * create assets directories if not exists  
+        ```bash
+        mkdir -p app/src/main/assets/fonts
+        ```
+    * copy `MaterialIcons.ttf`  
+        ```bash
+        cp node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf app/src/main/assets/fonts/MaterialIcons.ttf
+        ```
+2. Add application build and run configuration:  
+    ![add-project-build-target](https://user-images.githubusercontent.com/794617/31865495-7332058c-b778-11e7-98a9-79f1c9e97fc8.gif)  
+    <br/>
+3. Open application `MainActivity` layout XML file from `app/src/main/res/layout/activity_main.xml` using IDE and add button there:  
+    ![add-open-chat-button](https://user-images.githubusercontent.com/794617/31865356-8c3295c6-b776-11e7-8fb4-bccf3a604fcd.gif)  
+    <br/>
+4. Add new `ChatApplication` class (or update existing _Application_ class) with following code:  
+    ```java
+    public class ChatApplication extends Application implements ReactApplication {
 
-But chat-engine server still required to handle chats presence for user.
+        private final ReactNativeHost mReactNativeHost = new ReactNativeHost(this) {
+            @Override
+            public boolean getUseDeveloperSupport() {
+                return BuildConfig.DEBUG;
+            }
+
+            @Override
+            protected List<ReactPackage> getPackages() {
+                return Arrays.<ReactPackage>asList(new MainReactPackage());
+            }
+        };
+
+        @Override
+        public ReactNativeHost getReactNativeHost() { return mReactNativeHost; }
+
+        @Override
+        public void onCreate() {
+            super.onCreate();
+            
+            // If debug interface required, additional permissions should be requested for user.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (!Settings.canDrawOverlays(this)) {
+                    Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:" + getPackageName()));
+                    startActivity(intent);
+                }
+            }
+            SoLoader.init(this, false);
+        }
+    }
+    ```  
+    After code will be passed, IDE will ask to import missed modules to make this code compilable.
+5. Add `ChatActivity` with following code:
+    ```java
+    package pubnub.com.helloworld;
+    
+    public class ChatActivity extends ReactActivity {
+        private ReactInstanceManager mReactInstanceManager;
+
+        @Nullable
+        @Override
+        protected String getMainComponentName() {
+            return "ChatApplication";
+        }
+    }
+    ```  
+    After code will be passed, IDE will ask to import missed modules to make this code compilable.
+6. Modify `MainActivity` to add code to handle button tap and show Chat activity:  
+    ```java
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        Button button = (Button) findViewById(R.id.openChatButton);
+        button.setOnClickListener(new View.OnClickListener() {
+        
+            @Override
+            public void onClick(View view) {
+                MainActivity.this.startActivity(new Intent(MainActivity.this, ChatActivity.class));
+            }
+        });
+    }
+    ```   
+7. `AndroidManifest.xml` from `app/src/main` to add additional permissions and activities:  
+    ```xml
+    <?xml version="1.0" encoding="utf-8"?>
+    <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        package="pubnub.com.helloworld" >
+        <!-- ...... -->
+        <uses-permission android:name="android.permission.INTERNET" />
+        <!-- Debug support [start] -->
+        <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+        <!-- Debug support [end] -->
+        <!-- ...... -->
+        <application android:name=".ChatApplication" ...
+        
+            <!-- Debug support [start] -->
+            <activity android:name="com.facebook.react.devsupport.DevSettingsActivity" />
+            <!-- Debug support [end] -->
+            <activity android:name=".ChatActivity"
+                      android:label="@string/app_name"
+                      android:theme="@style/Theme.AppCompat.Light.NoActionBar" >
+            </activity>
+     
+        </application>
+    </manifest>
+    ```
+    Entity within _Debug support start/end_ allow [React Native](https://facebook.github.io/react-native/) display debug activity over application 
+    interface.
+8. Build application on device or simulator: `Ctrl+R`  
+9. If application has been launched with use of [React Native](https://facebook.github.io/react-native/) deployment server (not [standalone](#standalone-1) solution) 
+it is suggested after launch to open developer menu: **shake** _real device_ or hit `Cmd+M` for simulator.  
+   From opened menu pick `Enable Live Reload` - this will make [React Native](https://facebook.github.io/react-native/) deployment server notify 
+   clients about change in JS files and will cause application re-render.
+   `Reload` - forcefully reload [React Native](https://facebook.github.io/react-native/) application interface.
+
+##### Standalone
+To make it possible for device to tun application with [React Native](https://facebook.github.io/react-native/) in it, code bundle should be created 
+and embedded into application. Following steps describe this process:  
+1. Create assets directories (if not exists):  
+    ```bash
+    mkdir -p android/app/src/main/assets
+    ```
+2. Generate bundle by calling next command from **ReactChat** directory in _Terminal_:  
+    ```bash
+    react-native bundle --platform android --reset-cache --max-workers 24 --dev true \
+      --entry-file index.android.js --bundle-output android/app/src/main/assets/index.android.bundle \
+      --assets-dest android/app/src/main/res/
+    ```
+    Resulting file will be stored in ios project directory here `android/app/src/main/assets/index.android.bundle`.  
+    **NOTE:** _Be patient, this command may require a lot of time to complete_.  
+    **NOTE:** At this moment [React Native](https://facebook.github.io/react-native/)'s bundler use code minification in case if `--dev` is set to 
+        `false` - this affect [Chat Engine](https://github.com/pubnub/chat-engine) code (because of minification part of it doesn't work as expected).

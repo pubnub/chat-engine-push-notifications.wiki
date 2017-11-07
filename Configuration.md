@@ -63,7 +63,7 @@ Plug-in configuration object accept few options. Please check list below:
   This option allow to configure plug-in to automatically mark received notification as seen and remove it from notification center. Notification center will be updated on all user's devices which has been used with [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) and this plugin.  
   It is also possible to use provided [API](#) to manually mark received notification (but original payload of notification should be passed to this function).  
 * `formatter`:  
-  * type: _function(payload: [Notification](data-objects#chatengine-event-payload))_
+  * type: _function(payload: [ChatEnginePayload](data-objects#chatengine-event-payload))_
   * required: **false**  
   
   This function used by plug-in when it is required to format notification payload which should be added to published _event_.  
@@ -79,23 +79,23 @@ Plug-in configuration object accept few options. Please check list below:
   { formatter: (payload) => {
       const title = `Received '${payload.event}' from '${payload.sender}'`;
       const targetChat = payload.chat.channel;
-      const data = payload.data;
+      const payloadData = payload.data;
       return { 
-          apns: { aps: { alert: { title } }, data },
-          gcm: { notification: { title }, data } 
+          apns: { aps: { alert: { title } }, payload: payloadData },
+          gcm: { data: { contentTitle: title, payload: payloadData } } 
       }
   } }
 
   // Example of notification formatter only for 'message' events and default handling of '$.invite'.
   { formatter: (payload) => {
       let notificationPayload = null;
-      if (payload.event !== '$.invite') {
+      if (payload.event === 'message') {
           const title = `Received '${payload.event}' from '${payload.sender}'`;
           const targetChat = payload.chat.channel;
-          const data = payload.data;
+          const payloadData = payload.data;
           notificationPayload = { 
-              apns: { aps: { alert: { title } }, data },
-              gcm: { notification: { title }, data } 
+              apns: { aps: { alert: { title } }, payload: payloadData },
+              gcm: { data: { contentTitle: title, payload: payloadData } } 
           };
       }
       return notificationPayload;

@@ -199,49 +199,56 @@ With performed steps, application has been created and configured to support Fir
 
 Now android application should be updated to support _Firebase Cloud Messaging_.  
 1. Add downloaded `google-services.json` to application's module root directory (same directory where `src` is stored).  
-2. Modify `AndroidManifest.xml` as follow:  
+2. Add `chat-engine-notifications` module (using Android studio, because IntelliJ IDEA has issues with this process) as follows:  
+    ![Add notifications module](https://user-images.githubusercontent.com/794617/32468431-e6423756-c356-11e7-9a39-29eb4b6b07dc.gif)
+    <br/>  
+3. Add dependency against `chat-engine-notifications` module as follows:  
+    ![Add dependency](https://user-images.githubusercontent.com/794617/32468455-0083337c-c357-11e7-843d-ba1042abf6ce.gif)
+    <br/>
+4. Modify `AndroidManifest.xml` as follow:  
 
     ```xml
     <?xml version="1.0" encoding="utf-8"?>
     <manifest xmlns:android="http://schemas.android.com/apk/res/android"
         package="pubnub.com.helloworld" >
-    <!-- ...... -->
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- ...... -->
-    <!-- <application android:name=".ChatApplication" ... -->
-        <!-- Firebase defaults [start] -->
-        <meta-data
-            android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@mipmap/ic_launcher" />
-        <meta-data
-            android:name="com.google.firebase.messaging.default_notification_color"
-            android:resource="@color/colorAccent" />
-        <meta-data
-            android:name="com.google.firebase.messaging.default_notification_channel_id"
-            android:value="default_notification_channel_id"/>
-        <!-- Firebase defaults [end] -->
-
         <!-- ...... -->
-        <receiver android:name="com.pubnub.cennotifications.modules.CENNotificationsBroadcastListener">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="com.pubnub.cennotifications.NOTIFICATION_DELETED" />
-            </intent-filter>
-        </receiver>
+        <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+        <!-- ...... -->
+        <!-- <application android:name=".ChatApplication" ... -->
+            <!-- Firebase defaults [start] -->
+            <meta-data
+                android:name="com.google.firebase.messaging.default_notification_icon"
+                android:resource="@mipmap/ic_launcher" />
+            <meta-data
+                android:name="com.google.firebase.messaging.default_notification_color"
+                android:resource="@color/colorAccent" />
+            <meta-data
+                android:name="com.google.firebase.messaging.default_notification_channel_id"
+                android:value="default_notification_channel_id"/>
+            <!-- Firebase defaults [end] -->
+
+            <!-- ...... -->
+            <receiver android:name="com.pubnub.cennotifications.modules.CENNotificationsBroadcastListener">
+                <intent-filter>
+                    <action android:name="android.intent.action.BOOT_COMPLETED" />
+                    <action android:name="com.pubnub.cennotifications.NOTIFICATION_DELETED" />
+                </intent-filter>
+            </receiver>
         
-        <service android:name="com.pubnub.cennotifications.modules.CENNotificationsMessagingService">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
-            </intent-filter>
-        </service>
+            <service android:name="com.pubnub.cennotifications.modules.CENNotificationsMessagingService">
+                <intent-filter>
+                    <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+                </intent-filter>
+            </service>
 
-        <service android:name="com.pubnub.cennotifications.modules.CENNotificationsInstanceIDListenerService">
-            <intent-filter>
-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT"/>
-            </intent-filter>
-        </service>
-        <!-- ...... -->
-    <!-- </application> -->
+            <service android:name="com.pubnub.cennotifications.modules.CENNotificationsInstanceIDListenerService">
+                <intent-filter>
+                    <action android:name="com.google.firebase.INSTANCE_ID_EVENT"/>
+                </intent-filter>
+            </service>
+            <!-- ...... -->
+        <!-- </application> -->
+    </manifest>
     ```  
 
     Entity within _Firebase defaults start/end_ allow provide Firebase with information about default notification icon and color (if not passed in notification payload of predefined format). Also it specify name of default notification channel to which notifications will be sent (if not specified in notification payload from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
@@ -266,3 +273,58 @@ Now android application should be updated to support _Firebase Cloud Messaging_.
             /// ...
         }
         ```
+5. Open project's Gradle build configuration `build.gradle` and add google services classpath to it:    
+    ```java
+    buildscript {
+        repositories {
+            // ...
+            google()
+            // ...
+        }
+        dependencies {
+            // ...
+            classpath 'com.google.gms:google-services:3.1.1'
+            // ...
+        }
+    }
+    
+    allprojects {
+        repositories {
+            // ...
+            google()
+            // ...
+        }
+    }
+    ```
+6. Open module's Gradle build configuration `app/build.gradle` and add google services at the end of file:  
+   ```java
+   // ...
+   apply plugin: 'com.google.gms.google-services'
+   ```
+7. Add new package to `ChatApplication.java`:  
+    ```java
+    // ...
+    private final ReactNativeHost mReactNativeHost = new ReactNativeHost(this) {
+        @Override
+        public boolean getUseDeveloperSupport() {
+            return BuildConfig.DEBUG;
+        }
+    
+        @Override
+        protected List<ReactPackage> getPackages() {
+            return Arrays.<ReactPackage>asList(
+                    new MainReactPackage(),
+                    new CENNotificationsPackage()
+            );
+        }
+    };
+    // ...
+    ```
+    After code will be passed, IDE will ask to import missed modules to make this code compilable.  
+8. Add following code to launcher activity (if no specific activity should be open with notification) to handle notification:  
+    ```java
+    @Override
+    public void onNewIntent(Intent intent) {
+        CENNotifications.onNotification(this, intent, null);
+    }
+    ```

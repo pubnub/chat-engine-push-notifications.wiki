@@ -134,3 +134,26 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * required: **false**  
   
   Three component array of numbers which respecting order specify: argb (light color in ARGB format), on (for how long it should light up), off (for how long light should be turned off). Delays specified in milliseconds. Flashing will repeat.  
+* `number`  
+  * type: `Number`  
+  * required: **false**  
+  
+  How many events represented by this notification. This value will be shown in notification center and added to application's icon badge.  
+* `ongoing`  
+  * type: `Boolean`  
+  * required: **false**  
+  * default: **false**  
+  
+  Whether notification should be presented as [_ongoing_](https://unitid.nl/androidpatterns/uap_pattern/status-bar-ongoing-notifications) event or not.
+* `onlyAlertOnce`  
+  * type: `Boolean`
+  * required: **false**
+  * default: `true`  
+  
+  Whether sound, vibrate and ticker to be played if the notification is not already showing.  
+* `priority`  
+  * type: `String`  
+  * required: **false** 
+  * default: `highPriority`  
+  
+  Notification layout priority. It can be set to one of: `minPriority`, `lowPriority`, `highPriority`, `maxPriority` and `defaultPriority`  

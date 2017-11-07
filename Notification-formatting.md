@@ -92,13 +92,13 @@ Next is the list of keys which can be stored in `gcm.data` object:
 * `autoCancel`  
   * type: `Boolean`
   * required: **false**  
-  * default: **true**
+  * default: `true`
   
   Whether notification should automatically disappear from notification center or not.
 * `click_action`  
   * type: `String`
   * required: **false**
-  * default: launcher activity class name  
+  * default: `launcher activity class name`  
   
   Name of activity, which should be presented after user tap on notification. Name should be composed relatively to package name (`com.company.app`): `<path-to-class>.<activity-class-name>`.  
   If default or custom activities is used for navigation from notification, next code should be added to them to forward user action back to this plugin:  
@@ -142,7 +142,7 @@ Next is the list of keys which can be stored in `gcm.data` object:
 * `ongoing`  
   * type: `Boolean`  
   * required: **false**  
-  * default: **false**  
+  * default: `false`  
   
   Whether notification should be presented as [_ongoing_](https://unitid.nl/androidpatterns/uap_pattern/status-bar-ongoing-notifications) event or not.
 * `onlyAlertOnce`  
@@ -203,6 +203,7 @@ Next is the list of keys which can be stored in `gcm.data` object:
 * `vibrate` 
   * type: `Number[]`  
   * required: **false**  
+  * default: `[1000]`
 
   Sequence of timings for vibration and silence periods. This option can be used if `defaults` contain _defaultVibrate_ option in it.  
 * `when`  

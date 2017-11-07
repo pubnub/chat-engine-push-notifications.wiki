@@ -114,15 +114,15 @@ Next is the list of keys which can be stored in `gcm.data` object:
   
   Reference on list of actions which should be suggested to user when notification body will be expanded. Passed actions should be registered before can be used with interactive notifications using [this](api#register-notification-actions) API.  
 * `defaults`  
-  * type: `String[]`  
+  * type: `Number[]`  
   * required: **false**
-  * default: `['defaultLights']`  
+  * default: `[CENNotifications.DEFAULT_LIGHTS]`  
   
-  List of notification presentation options. Available options:  
-  * `defaultAll` - all options listed below.
-  * `defaultSound` - if specified, default or specified sound will be played upon notification receive.
-  * `defaultVibrate` - if specified, device will vibrate upon notification receive.
-  * `defaultLights` - if specified, lights will be used for devices which support it upon notification receive.  
+  List of notification presentation options. Available options (using `NativeModules.CENNotifications`):  
+  * `CENNotifications.DEFAULT_ALL` - all options listed below.
+  * `CENNotifications.DEFAULT_SOUND` - if specified, default or specified sound will be played upon notification receive.
+  * `CENNotifications.DEFAULT_VIBRATE` - if specified, device will vibrate upon notification receive.
+  * `CENNotifications.DEFAULT_LIGHTS` - if specified, lights will be used for devices which support it upon notification receive.  
 * `largeIcon`  
   * type: `String`
   * required: **false**  
@@ -233,4 +233,13 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * type: `String`  
   * required: **false**  
 
-  Notification handling category (different on how iOS use it). Value can be one of: `alarmCategory`, `callCategory`, `emailCategory`, `errorCategory`, `eventCategory`, `messageCategory`, `progressCategory`, `promo_category`, `recommendationCategory`, `reminderCategory`, `serviceCategory`, `socialCategory`, 
+  Notification handling category (different on how iOS use it). Available options (using `NativeModules.CENNotifications`):  
+  * `CENNotifications.CATEGORY_ALARM` - notification for alarm or timer.
+  * `CENNotifications.CATEGORY_CALL` - notification for incoming call.
+  * `CENNotifications.CATEGORY_EMAIL` - notification for asynchronous bulk message.
+  * `CENNotifications.CATEGORY_ERROR` - notification for  error in background operation or authentication status.
+  * `CENNotifications.CATEGORY_EVENT` - notification for calendar event.
+  * `CENNotifications.CATEGORY_MESSAGE` - notification for incoming direct message.
+  * `CENNotifications.CATEGORY_PROGRESS` - notification for progress of a long-running background operation.
+  * `CENNotifications.CATEGORY_PROMO` - notification for promotion or advertisement.
+  * ``, `promo_category`, `recommendationCategory`, `reminderCategory`, `serviceCategory`, `socialCategory`, 

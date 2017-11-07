@@ -108,3 +108,29 @@ Next is the list of keys which can be stored in `gcm.data` object:
       CENNotifications.onNotification(this, intent, null);
   }
   ```
+* `actions`  
+  * type: `String[]`  
+  * required: **false**  
+  
+  Reference on list of actions which should be suggested to user when notification body will be expanded. Passed actions should be registered before can be used with interactive notifications using [this](api#register-notification-actions) API.  
+* `defaults`  
+  * type: `String[]`  
+  * required: **false**
+  * default: `['defaultLights']`  
+  
+  List of notification presentation options. Available options:  
+  * `defaultAll` - all options listed below.
+  * `defaultSound` - if specified, default or specified sound will be played upon notification receive.
+  * `defaultVibrate` - if specified, device will vibrate upon notification receive.
+  * `defaultLights` - if specified, lights will be used for devices which support it upon notification receive.  
+* `largeIcon`  
+  * type: `String`
+  * required: **false**  
+  * default: `ic_launcher`  
+  
+  Name of icon which should be used to show on right side of notification.  
+* `lights`  
+  * type: `Number[]`  
+  * required: **false**  
+  
+  Three component array of numbers which respecting order specify: argb (light color in ARGB format), on (for how long it should light up), off (for how long light should be turned off). Delays specified in milliseconds. Flashing will repeat.  

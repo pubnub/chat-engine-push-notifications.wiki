@@ -21,8 +21,9 @@ ChatEngine.connect('user', { user: 'data' }, 'secret/password');
 
 ## Functions
 
-### Get application's icon badge number (`iOS only`)
+### Get application's icon badge number
 This function allow to request this information from native application and get **asynchronous** response through passed _callback_ function.  
+**NOTE:** for Android it will return immediately with **-1** as result.  
 
 `applicationIconBadgeNumber((number) => {})`  
  
@@ -47,6 +48,8 @@ This function allow to change currently displayed application's icon badge numbe
 |:-:|:-:|:-:|:-|
 | number  | Number | true | Value which should be shown on application's icon badge. |  
 
+**Availability:** iOS, Android  
+
 **Example:**
 ```js
 ...
@@ -58,6 +61,7 @@ ChatEngine.me.notifications.setApplicationIconBadgeNumber(3);
 This function allow to request permissions from native application to register device to receive remote notifications.  
 **iOS** environment additionally allow to configure which _permissions_ for notifications should be requested and allow to specify notification handling _category_.  
 Function return _Promise_ which if required to update interface can be handled.  
+**NOTE:** for Android it will return immediately because there is no need to request permissions and registration process starts automatically by [FCM](https://firebase.google.com/docs/cloud-messaging/).  
 
 `requestPermissions(permissions, categories)`  
 

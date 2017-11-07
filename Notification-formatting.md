@@ -128,7 +128,7 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * required: **false**  
   * default: `ic_launcher`  
   
-  Name of icon which should be used to show on right side of notification.  
+  Name of icon which should be used to show in notification's content view.  
 * `lights`  
   * type: `Number[]`  
   * required: **false**  
@@ -172,7 +172,7 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * required: **false**  
   * default: `ic_notification` or `ic_launcher`  
   
-  Name of icon which should be shown on the top left corner of notification.  
+  Name of icon which should be shown on the top left corner of notification and in status bar.  
 * `sound`  
   * type: `String`
   * required: **false**  
@@ -252,13 +252,18 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * type: `Number`
   * required: **false**  
   
-  Notification privacy and visibility on different device's screens.  Available options (using `NativeModules.CENNotifications`):  
+  Notification privacy and visibility on different device's screens. Available options (using `NativeModules.CENNotifications`):  
   * `CENNotifications.VISIBILITY_PRIVATE` - show this notification on all lockscreens, but conceal sensitive or private information on secure lockscreens.
   * `CENNotifications.VISIBILITY_PUBLIC` - show this notification in its entirety on all lockscreens.
   * `CENNotifications.VISIBILITY_SECRET` - do not reveal any part of this notification on a secure lockscreen.
 * `badgeIconType`
-  * type: ``
+  * type: `Number`
   * required: **false**
+  
+  Sets which icon to display as a badge for this notification. Available options (using `NativeModules.CENNotifications`):  
+  * `CENNotifications.BADGE_ICON_NONE` - If this notification is being shown as a badge, always show as a number.
+  * `CENNotifications.VISIBILITY_PUBLIC` - show this notification in its entirety on all lockscreens.
+  * `CENNotifications.VISIBILITY_SECRET` - do not reveal any part of this notification on a secure lockscreen.
 * `channelId`
   * type: `String`
   * required: **false**

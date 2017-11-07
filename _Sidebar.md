@@ -14,3 +14,4 @@
   * [Notification payload](data-objects#notification-payload)
   * [Delivered notification](data-objects#delivered-notification-payload)
   * [Action Payload](data-objects#interactive-notification-action)
+  * [Notification channel](data-objects#notification-channel)

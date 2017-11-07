@@ -98,6 +98,23 @@ ChatEngine.me.notifications.registerNotificationChannels([
 ```  
 **NOTE:** for iOS this function will return immediately.  
 
+### Register notification channel
+Starting from Android Oreo (8.0) it is required to register notification channel which will be used to route notification. Channel contain basic information about how notifications will be presented when sent to it.  
+
+`registerNotificationChannels(channels)`  
+
+| Parameter | Type | Required | Description |
+|:-:|:-:|:-:|:-|
+| channels  | [NotificationChannel](data-objects#notification-channel)[] | **Android only** | List of notification channels which contain notification representation configuration. |  
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.registerNotificationChannels([
+    { id: 'cennotifications', name: 'CENNotifications Channel' }
+]);
+```  
+**NOTE:** for iOS this function will return immediately.  
 
 ### Get initial notification
 This function allow to receive notification which has been used to open application.  

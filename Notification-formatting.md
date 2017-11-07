@@ -24,11 +24,44 @@ Each platform has own requirements for notification payload content.
       * type: `String`
       * required: **false**  
       
-      Notification localization key. This key allow to use `Localizable.strings` file to localize notification title to one of supported languages.  
+      Notification title localization key. This key allow to use `Localizable.strings` file to localize notification title to one of supported languages.  
     * `title-loc-args`  
       * type: `String[]`  
       * required: **false**  
       
       This list of strings used in case if value in `Localizable.strings` which correspond to `title-loc-key` is format string and `title-loc-args` is used to substitute placeholders in localized format string.  
     * `action-loc-key`
-      * type: `String`
+      * type: `String`  
+      * required: **false**  
+      
+      Notification view action localization key. This key allow to use `Localizable.strings` file to localize notification _View_ button with one of supported languages.  
+    * `loc-key`  
+      * type: `String`  
+      * required: **false**  
+      
+      Notification message localization key. This key allow to use `Localizable.strings` file to localize notification message to one of supported languages.  
+    * `loc-args`  
+      * type: `String[]`  
+      * required: **false**  
+      
+      This list of strings used in case if value in `Localizable.strings` which correspond to `loc-key` is format string and `loc-args` is used to substitute placeholders in localized format string.  
+    * `launch-image`
+      * type: `String`  
+      * required: **false**  
+      
+      Name of image file which should be shown during application launch after user tap on notification.  
+* `badge`  
+  * type: `Number`
+  * required: **false**
+  
+  Value which should be shown on application's icon badge when notification will be received by user's device.  
+* `sound`
+  * type: `String`  
+  * required: **false**  
+  
+  Name of audio file which should be played when notification will be received.  
+* `category`  
+  * type: `String`  
+  * required: **false**  
+  
+  Unique name for notification handling category which can be used by system to provide actions for user. Categories registered along with requested permissions with [this](api#request-permissions-to-use-push-notifications) API.  

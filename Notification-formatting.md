@@ -256,3 +256,21 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * `CENNotifications.VISIBILITY_PRIVATE` - show this notification on all lockscreens, but conceal sensitive or private information on secure lockscreens.
   * `CENNotifications.VISIBILITY_PUBLIC` - show this notification in its entirety on all lockscreens.
   * `CENNotifications.VISIBILITY_SECRET` - do not reveal any part of this notification on a secure lockscreen.
+* `badgeIconType`
+  * type: ``
+  * required: **false**
+* `channelId`
+  * type: `String`
+  * required: **false**
+* `colorized`
+  * type: `Boolean`
+  * required: **false**
+* `groupAlertBehavior`
+  * type: `Number`
+  * required: **false**
+* `settingsText`
+  * type: `String`
+  * required: **false**
+* `collapse_key`
+  * type: `String`
+  * required: **false**

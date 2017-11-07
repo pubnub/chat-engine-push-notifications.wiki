@@ -1,6 +1,7 @@
 If custom formatter provided, it is possible to customize how notification will be presented to the user on iOS and/or Android device.  
 Payload which returned from formatter should contain keys (for required platforms): `apns` and/or `gcm`.  
 Each platform has own requirements for notification payload content.  
+**NOTE:** Notification payload will contain additional object for each platform from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) under `cepayload` which will be stored in `apns` root and `gcm.data` objects.  
 
 #### `apns` payload keys
 

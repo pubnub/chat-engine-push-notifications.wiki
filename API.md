@@ -127,19 +127,6 @@ ChatEngine.me.notifications.deliverInitialNotification();
 ...
 ```
 
-### Get initial notification
-This function allow to receive notification which has been used to open application.  
-Notification will be sent along with `$.notifications.received` event.
-
-`deliverInitialNotification()`
-
-**Example:**
-```js
-...
-ChatEngine.me.notifications.deliverInitialNotification();
-...
-```
-
 ### Get list of all delivered notifications
 This function allow **asynchronously** request native module to get list of all notifications which has been sent by [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) and delivered to user's device and return them through passed _callback_ function.  
 
@@ -147,7 +134,7 @@ This function allow **asynchronously** request native module to get list of all 
 
 | Parameter | Type | Required | Description |
 |:-:|:-:|:-:|:-|
-| callback  | (notifications) => {} | true | Used for **asynchronous** response from native module with requested information. `notifications` - list of [Notification](data-objects#notification-payload) objects.  |  
+| callback  | ([Notification](data-objects#delivered-notification-payload)[]) => {} | true | Used for **asynchronous** response from native module with requested information. |  
 
 **Example:**
 ```js
@@ -169,11 +156,9 @@ This function allow to mark single notification (sent from [Chat Engine](https:/
 **Example:**
 ```js
 ...
-ChatEngine.on('$.ready', () => {
-    ChatEngine.me.notifications.on('$.notifications.received', (notification) => {
-        console.log(`Received notification: ${JSON.stringify(notification.notification)}`);
-        ChatEngine.me.notifications.markNotificationAsSeen(notification);
-    });
+ChatEngine.me.notifications.on('$.notifications.received', (notification) => {
+    console.log(`Received notification: ${JSON.stringify(notification.notification)}`);
+    ChatEngine.me.notifications.markNotificationAsSeen(notification);
 });
 ...
 ```
@@ -186,9 +171,6 @@ This function allow to mark all notifications (sent from [Chat Engine](https://c
 **Example:**
 ```js
 ...
-
-ChatEngine.on('$.ready', () => {
-    ChatEngine.me.notifications.markAllNotificationAsSeen();
-});
+ChatEngine.me.notifications.markAllNotificationAsSeen();
 ...
 ```

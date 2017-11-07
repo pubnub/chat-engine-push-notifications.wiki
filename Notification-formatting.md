@@ -242,4 +242,9 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * `CENNotifications.CATEGORY_MESSAGE` - notification for incoming direct message.
   * `CENNotifications.CATEGORY_PROGRESS` - notification for progress of a long-running background operation.
   * `CENNotifications.CATEGORY_PROMO` - notification for promotion or advertisement.
-  * ``, `promo_category`, `recommendationCategory`, `reminderCategory`, `serviceCategory`, `socialCategory`, 
+  * `CENNotifications.CATEGORY_RECOMMENDATION` - notification for a specific, timely recommendation for a single thing.
+  * `CENNotifications.CATEGORY_REMINDER` - notification for user-scheduled reminder.
+  * `CENNotifications.CATEGORY_SERVICE` - notification for indication of running background service.
+  * `CENNotifications.CATEGORY_SOCIAL` - notification for social network or sharing update.
+  * `CENNotifications.CATEGORY_STATUS` - notification for ongoing information about device or contextual status.
+  * `CENNotifications.CATEGORY_TRANSPORT` - notification for media transport control for playback.

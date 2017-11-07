@@ -154,7 +154,7 @@ Next is the list of keys which can be stored in `gcm.data` object:
 * `priority`  
   * type: `Number`  
   * required: **false** 
-  * default: CENNotifications.PRIORITY_HIGH  
+  * default: `CENNotifications.PRIORITY_HIGH`  
   
   Notification layout priority.  Available options (using `NativeModules.CENNotifications`): 
   * `CENNotifications.PRIORITY_MIN`
@@ -293,6 +293,3 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * required: **false**
   
   Text that will appear as a link to your application's settings.
-* `collapse_key`
-  * type: `String`
-  * required: **false**

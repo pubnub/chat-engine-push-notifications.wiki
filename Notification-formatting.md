@@ -194,3 +194,33 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * default: `false`
   
   Whether value from `when` field should be shown as _chronometer_ or not.
+* `vibrate` 
+  * type: `Number[]`  
+  * required: **false**  
+
+  Sequence of timings for vibration and silence periods. This option can be used if `defaults` contain _defaultVibrate_ option in it.  
+* `when`  
+  * type: `Number`
+  * required: **false**  
+  
+  Time when scheduled event is expected to happen.  
+* `sortKey`  
+  * type: `String`  
+  * required: **false**  
+  
+  Notification sorting key.  
+* `group`  
+  * type: `String`  
+  * required: **false**  
+ 
+  Key which allow to group similar notification (with same _group_) into clusters and present them in groups in notification center.  
+* `groupSummary`  
+  * type: `Boolean`  
+  * required: **false**  
+
+  Whether this notification should be shown as _group_ summary version.  
+* `person`  
+  * type: `String`  
+  * required: **false**  
+
+  Person identifier to which this notification related and depending from specified `category` system may preprocess it and handle user tap according to `category`.  

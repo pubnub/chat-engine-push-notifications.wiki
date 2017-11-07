@@ -100,4 +100,5 @@ Plug-in configuration object accept few options. Please check list below:
       }
       return notificationPayload;
   } }
-  ```
+  ```  
+  Check more documentation about notification payload [here](Notification-formatting).

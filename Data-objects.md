@@ -45,3 +45,17 @@ Object represent user picked action and may contain additional data (from input 
 | category | String | NO | Unique identifier of interactive notification handling category. |  
 | identifier | String | NO | Unique action identifier. |
 | response | Object | YES | Represent user input information or data which has been passed during category registration. |
+
+### Notification channel
+Object represent Android Notification Channel instance.  
+
+| Field | Type | Optional | Description |
+|:-:|:-:|:-:|:-|
+| id | String | NO | Unique identifier of notification channel. |  
+| name | String | NO | Displayable notification channel name. |
+| importance | String | YES | Notification layout importance.<br/><br/>**Options:** `importanceNone`, `importanceMin`, `importanceMin`, `importanceHigh` and `importanceDefault`<br/><br/>**Default:** `importanceHigh` |
+| vibration | Boolean | YES | Whether device should vibrate upon notification receive.<br/><br/>**Default:** `true` |
+| vibrationPattern | Number[] | YES | Sequence of timings for vibration and silence periods.<br/><br/>**Default:** `[1000]` (vibrate once for one second) |
+| lights | Boolean | YES | Whether lights should be used on devices which support this feature.<br/><br/>**Default:** `true` |
+| lightColor | String | YES | Specify color which should be used in HEX format.<br/><br/>**Default:** `#00FF00` |
+| sound | String | YES | Name of sound file from assets which should be played upon notification receive. |

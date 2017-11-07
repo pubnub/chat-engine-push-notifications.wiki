@@ -98,21 +98,19 @@ ChatEngine.me.notifications.registerNotificationChannels([
 ```  
 **NOTE:** for iOS this function will return immediately.  
 
-### Register notification channel
-Starting from Android Oreo (8.0) it is required to register notification channel which will be used to route notification. Channel contain basic information about how notifications will be presented when sent to it.  
+### Register notification actions
+It is possible to register listeners for actions which user pick from interactive notification. This function allow to bind action to open specified .  
 
-`registerNotificationChannels(channels)`  
+`registerNotificationActions(actions)`  
 
 | Parameter | Type | Required | Description |
 |:-:|:-:|:-:|:-|
-| channels  | [NotificationChannel](data-objects#notification-channel)[] | **Android only** | List of notification channels which contain notification representation configuration. |  
+| actions  | Object | **Android only** | Object contain notification action names as keys and target activity names as values.<br/>Activity names should be composed relatively to package name (`com.company.app`): `<path-to-class>.<activity-class-name>`<br/>Special names available: `default` (to use launcher activity) and `none` (simply forward user decision to JS side) |  
 
 **Example:**
 ```js
 ...
-ChatEngine.me.notifications.registerNotificationChannels([
-    { id: 'cennotifications', name: 'CENNotifications Channel' }
-]);
+ChatEngine.me.notifications.registerNotificationActions({ Accept: 'JoinScreen', Reject: 'none' }));
 ```  
 **NOTE:** for iOS this function will return immediately.  
 

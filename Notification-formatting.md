@@ -248,3 +248,11 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * `CENNotifications.CATEGORY_SOCIAL` - notification for social network or sharing update.
   * `CENNotifications.CATEGORY_STATUS` - notification for ongoing information about device or contextual status.
   * `CENNotifications.CATEGORY_TRANSPORT` - notification for media transport control for playback.
+* `visibility`  
+  * type: `Number`
+  * required: **false**  
+  
+  Notification privacy and visibility on different device's screens.  Available options (using `NativeModules.CENNotifications`):  
+  * `CENNotifications.VISIBILITY_PRIVATE` - show this notification on all lockscreens, but conceal sensitive or private information on secure lockscreens.
+  * `CENNotifications.VISIBILITY_PUBLIC` - show this notification in its entirety on all lockscreens.
+  * `CENNotifications.VISIBILITY_SECRET` - do not reveal any part of this notification on a secure lockscreen.

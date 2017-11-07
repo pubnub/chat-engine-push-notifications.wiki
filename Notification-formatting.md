@@ -224,3 +224,13 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * required: **false**  
 
   Person identifier to which this notification related and depending from specified `category` system may preprocess it and handle user tap according to `category`.  
+* `color`  
+  * type: `Number` 
+  * required: **false** 
+
+  ARGB color int representation which is used for notification message color.  
+* `category`  
+  * type: `String`  
+  * required: **false**  
+
+  Notification handling category (different on how iOS use it). Value can be one of: `alarmCategory`, `callCategory`, `emailCategory`, `errorCategory`, `eventCategory`, `messageCategory`, `progressCategory`, `promo_category`, `recommendationCategory`, `reminderCategory`, `serviceCategory`, `socialCategory`, 

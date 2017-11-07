@@ -152,11 +152,17 @@ Next is the list of keys which can be stored in `gcm.data` object:
   
   Whether sound, vibrate and ticker to be played if the notification is not already showing.  
 * `priority`  
-  * type: `String`  
+  * type: `Number`  
   * required: **false** 
-  * default: `highPriority`  
+  * default: CENNotifications.PRIORITY_HIGH  
   
-  Notification layout priority. It can be set to one of: `minPriority`, `lowPriority`, `highPriority`, `maxPriority` and `defaultPriority`  
+  Notification layout priority.  Available options (using `NativeModules.CENNotifications`): 
+  * `CENNotifications.PRIORITY_MIN`
+  * `CENNotifications.PRIORITY_LOW`
+  * `CENNotifications.PRIORITY_HIGH`
+  * `CENNotifications.PRIORITY_MAX`
+  * `CENNotifications.PRIORITY_DEFAULT`
+
 * `progress`  
   * type: `Number[]`  
   * required: **false**  

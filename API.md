@@ -23,7 +23,6 @@ ChatEngine.connect('user', { user: 'data' }, 'secret/password');
 
 ### Get application's icon badge number
 This function allow to request this information from native application and get **asynchronous** response through passed _callback_ function.  
-**NOTE:** for Android it will return immediately with **-1** as result.  
 
 `applicationIconBadgeNumber((number) => {})`  
  
@@ -37,7 +36,8 @@ This function allow to request this information from native application and get 
 ChatEngine.me.notifications.applicationIconBadgeNumber(number => 
     console.log(`Application's icon badge number is: ${number}`));
 ...
-```
+```  
+**NOTE:** for Android it will return immediately with **-1** as result.  
 
 ### Set application's icon badge number
 This function allow to change currently displayed application's icon badge number to passed value.  
@@ -61,7 +61,6 @@ ChatEngine.me.notifications.setApplicationIconBadgeNumber(3);
 This function allow to request permissions from native application to register device to receive remote notifications.  
 **iOS** environment additionally allow to configure which _permissions_ for notifications should be requested and allow to specify notification handling _category_.  
 Function return _Promise_ which if required to update interface can be handled.  
-**NOTE:** for Android it will return immediately because there is no need to request permissions and registration process starts automatically by [FCM](https://firebase.google.com/docs/cloud-messaging/).  
 
 `requestPermissions(permissions, categories)`  
 
@@ -77,7 +76,28 @@ ChatEngine.me.notifications.requestPermissions({alert: true, badge: false, sound
     .then(permissions => console.log('Granted with permissions:', JSON.stringify(permissions)))
     .catch(error => console.log('Permissions request did fail:', error));
 ...
-```
+```  
+
+**NOTE:** for Android it will return immediately with resolved _Promise_ because there is no need to request permissions and registration process starts automatically by [FCM](https://firebase.google.com/docs/cloud-messaging/).  
+
+### Register notification channel
+Starting from Android Oreo (8.0) it is required to register notification channel which will be used to route notification. Channel contain basic information about how notifications will be presented when sent to it.  
+
+`registerNotificationChannels(channels)`  
+
+| Parameter | Type | Required | Description |
+|:-:|:-:|:-:|:-|
+| channels  | [NotificationChannel](data-objects#notification-channel)[] | **Android only** | List of notification channels which contain notification representation configuration. |  
+
+**Example:**
+```js
+...
+ChatEngine.me.notifications.registerNotificationChannels([
+    { id: 'cennotifications', name: 'CENNotifications Channel' }
+]);
+```  
+**NOTE:** for iOS this function will return immediately.  
+
 
 ### Get initial notification
 This function allow to receive notification which has been used to open application.  

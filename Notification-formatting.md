@@ -292,4 +292,6 @@ Next is the list of keys which can be stored in `gcm.data` object:
   * type: `String`
   * required: **false**
   
-  Text that will appear as a link to your application's settings.
+  Text that will appear as a link to your application's settings.  
+
+Please refer to [this](https://developer.android.com/reference/android/app/Notification.Builder.html) documentation to get more information about notification payload configuration (most fields supported).

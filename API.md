@@ -21,7 +21,7 @@ ChatEngine.connect('user', { user: 'data' }, 'secret/password');
 
 ## Functions
 
-### Get application's icon badge number
+### Get application's icon badge number (`iOS only`)
 This function allow to request this information from native application and get **asynchronous** response through passed _callback_ function.  
 
 `applicationIconBadgeNumber((number) => {})`  

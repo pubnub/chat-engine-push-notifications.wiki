@@ -220,8 +220,6 @@ and embedded into application. Following steps describe this process:
     ```
     Resulting file will be stored in ios project directory here `ios/main.jsbundle`.  
     **NOTE:** _Be patient, this command may require a lot of time to complete_.  
-    **NOTE:** At this moment [React Native](https://facebook.github.io/react-native/)'s bundler use code minification in case if `--dev` is set to 
-    `false` - this affect [Chat Engine](https://github.com/pubnub/chat-engine) code (because of minification part of it doesn't work as expected).
 2. Drag&Drop `main.jsbundle` from `ios` directory into Xcode project.   
     ![add-jsbundle-to-project](https://user-images.githubusercontent.com/794617/31867336-6bc39b26-b796-11e7-9f48-29b233858deb.gif)  
     <br/>
@@ -514,5 +512,3 @@ and embedded into application. Following steps describe this process:
     ```
     Resulting file will be stored in ios project directory here `android/app/src/main/assets/index.android.bundle`.  
     **NOTE:** _Be patient, this command may require a lot of time to complete_.  
-    **NOTE:** At this moment [React Native](https://facebook.github.io/react-native/)'s bundler use code minification in case if `--dev` is set to 
-        `false` - this affect [Chat Engine](https://github.com/pubnub/chat-engine) code (because of minification part of it doesn't work as expected).

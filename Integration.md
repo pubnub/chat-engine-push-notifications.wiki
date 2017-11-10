@@ -55,7 +55,7 @@ which is required for their proper operation. Run following command from **React
     ```shell
     npm install 
     ```
-4. Copy [React Native](https://facebook.github.io/react-native/) [this](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126/raw/c1dcc18d7631ce05d23f25f7156dab0664a4c028/react-chat-js.zip) demo application into **ReactChat**.  
+4. Copy [React Native](https://facebook.github.io/react-native/) [this](https://gist.github.com/parfeon/041cb57f21050e60d95f22c25c2b8126/raw/dee314e8f544c68f508dc0a5e9095bc7c6615e11/react-chat-js.zip) demo application into **ReactChat**.  
     ![copy-react-native-chat-sources](https://user-images.githubusercontent.com/794617/31861979-f3363292-b73e-11e7-8096-0777ebb9e357.gif)  
     <br/>
 5. Using favorite text/scripts editor modify `src/application.js` from this directory:  

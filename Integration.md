@@ -67,8 +67,6 @@ which is required for their proper operation. Run following command from **React
     });
     ```
     Replace placeholders with keys from PubNub [account](https://admin.pubnub.com).  
-    `server host network address` - network address (not _localhost_ or _127.0.0.1_ but one which is shown in system's network settings) of machine 
-    which will be host for this [server](#chat-engine-server).
 6. Run [React Native](https://facebook.github.io/react-native/) deployment server (if standalone solution not required at this moment):  
     ```bash
     npm start

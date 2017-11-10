@@ -6,7 +6,7 @@ and [Android](https://github.com/parfeon/android-hello-world/archive/master.zip)
 
 Table of content:  
   * [Create React Native project](#create-react-native-project)  
-  * [Chat Engine server](#chat-engine-server)  
+  * [Chat Engine PubNub functions](#chat-engine-server)  
   * [Integration into native applications](#integration-into-native-applications)  
     * [iOS](#integration-into-ios-application)  
       * [Chat demo](#chat-demo)
@@ -74,33 +74,7 @@ which is required for their proper operation. Run following command from **React
     ```
 
 ## Chat Engine server
-**NOTE:** _This section required while `server.js` functionality not completely migrated to [PubNub Functions](https://www.pubnub.com/products/functions/)_.  
-[Chat Engine](https://github.com/pubnub/chat-engine) at this moment require to launch `server.js` which handle chat creation (and PAM if required) to 
-manage new users and chat creation.  
-Before launch, `server.js` should be patched with _publish_, _subscribe_ and _secret_ keys which has been provided after registration on [admin](https://admin.pubnub.com)
-portal.  
-Follow next steps to patch and run [Chat Engine](https://github.com/pubnub/chat-engine) server:  
-1. From **ReactChat** directory navigate to `node_modules/chat-engine`:  
-    ```bash
-    cd node_modules/chat-engine
-    ```
-2. Using favorite text/scripts editor modify `server.js` from this directory:  
-    ```js
-    let pubnub = new PubNub({
-        publishKey: '<publish-key>',
-        subscribeKey: '<subscribe-key>',
-        secretKey: '<secret-key>'
-    });
-    ```
-    Replace placeholders with keys from PubNub [account](https://admin.pubnub.com).
-3. Install `server.js` dependency:  
-    ```bash
-    npm install express
-    ```
-4. Run `server.js`:  
-    ```bash
-    npm start
-    ```  
+Use automated PubNub Functions configuration script on [this](https://chat-engine-docs.surge.sh/docs/tutorial-pubnub.html) page to prepare and launch functions which will be backend for [Chat Engine](https://github.com/pubnub/chat-engine).
 
 ## Integration into native applications
 To be able to use native _JavaScript_ and _Node_ modules in native applications, they should be modified to include [React Native](https://facebook.github.io/react-native/)

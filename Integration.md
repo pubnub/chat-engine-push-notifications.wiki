@@ -35,7 +35,7 @@ to run development deployment server (good for application development) and pack
         },
         "dependencies": {
             "chat-engine": "0.7.x",
-            "chat-engine-notifications": "^1.0.7",
+            "chat-engine-notifications": "^1.0.10",
             "chat-engine-react-native": "0.0.8",
             "chat-engine-typing-indicator": "0.0.8",
             "react": "^16.0.0-beta.5",

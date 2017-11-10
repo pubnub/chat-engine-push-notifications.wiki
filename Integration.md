@@ -63,7 +63,7 @@ which is required for their proper operation. Run following command from **React
     const ChatEngine = ChatEngineCore.create({
       publishKey: '<publish-key>',
       subscribeKey: '<subscribe-key>'
-    }, { endpoint: 'http://<server host network address>:3000/insecure' });
+    });
     ```
     Replace placeholders with keys from PubNub [account](https://admin.pubnub.com).  
     `server host network address` - network address (not _localhost_ or _127.0.0.1_ but one which is shown in system's network settings) of machine 

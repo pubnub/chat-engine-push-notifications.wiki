@@ -241,7 +241,7 @@ To make it possible for device to tun application with [React Native](https://fa
 and embedded into application. Following steps describe this process:  
 1. Generate bundle by calling next command from **ReactChat** directory in _Terminal_:  
     ```bash
-    react-native bundle --platform ios --max-workers 24 --dev true \
+    react-native bundle --platform ios --max-workers 24 --dev false \
       --entry-file index.ios.js \
       --bundle-output ios/main.jsbundle --assets-dest ios
     ```
@@ -535,7 +535,7 @@ and embedded into application. Following steps describe this process:
     ```
 2. Generate bundle by calling next command from **ReactChat** directory in _Terminal_:  
     ```bash
-    react-native bundle --platform android --reset-cache --max-workers 24 --dev true \
+    react-native bundle --platform android --reset-cache --max-workers 24 --dev false \
       --entry-file index.android.js --bundle-output android/app/src/main/assets/index.android.bundle \
       --assets-dest android/app/src/main/res/
     ```

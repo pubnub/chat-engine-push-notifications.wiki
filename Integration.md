@@ -34,13 +34,13 @@ to run development deployment server (good for application development) and pack
             "start": "node node_modules/react-native/local-cli/cli.js start"
         },
         "dependencies": {
-            "chat-engine": "0.8.x",
-            "chat-engine-notifications": "^1.0.10",
+            "chat-engine": "0.9.x",
+            "chat-engine-notifications": "1.0.x",
             "chat-engine-react-native": "0.0.9",
             "chat-engine-gravatar": "0.0.8",
             "chat-engine-typing-indicator": "0.0.9",
             "react": "16.x.x",
-            "react-native": "0.50.x",
+            "react-native": "0.55.x",
             "react-native-elements": "^0.18.2",
             "react-native-swipeable": "^0.6.0",
             "react-native-vector-icons": "^4.4.2"
@@ -91,7 +91,7 @@ proceeded with native applications.
     target 'MyToDo' do
         pod 'React', :path => '../node_modules/react-native', :subspecs => [
             'Core',
-            'BatchedBridge',
+            'CxxBridge',
             'RCTText',
             'RCTImage',
             'RCTAnimation',

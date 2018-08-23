@@ -1,12 +1,12 @@
-[Chat Engine](https://github.com/pubnub/chat-engine) is object oriented event emitter based framework for building chat applications in Javascript. 
+[ChatEngine](https://github.com/pubnub/chat-engine) is object oriented event emitter based framework for building chat applications in Javascript. 
 But it is possible to integrate it into native iOS and Android applications using Facebook's [React Native](https://facebook.github.io/react-native/).
 [React Native](https://facebook.github.io/react-native/) make it possible to use native _JavaScript_ and _Node_ modules within native application.  
-This document covers [Chat Engine](https://github.com/pubnub/chat-engine) integration into existing [iOS](https://www.brunophilipe.com/blog/downloads/MyToDo.zip) (from [this](https://www.brunophilipe.com/blog/articles/swift-tutorial-mytodo/) tutorial) 
+This document covers [ChatEngine](https://github.com/pubnub/chat-engine) integration into existing [iOS](https://www.brunophilipe.com/blog/downloads/MyToDo.zip) (from [this](https://www.brunophilipe.com/blog/articles/swift-tutorial-mytodo/) tutorial) 
 and [Android](https://github.com/parfeon/android-hello-world/archive/master.zip) projects.  
 
 Table of content:  
   * [Create React Native project](#create-react-native-project)  
-  * [Chat Engine PubNub functions](#chat-engine-server)  
+  * [ChatEngine PubNub functions](#chat-engine-server)  
   * [Integration into native applications](#integration-into-native-applications)  
     * [iOS](#integration-into-ios-application)  
       * [Chat demo](#chat-demo)
@@ -48,10 +48,10 @@ to run development deployment server (good for application development) and pack
     }
     ```  
     `dependencies` also contain few packets which is required only for this example (used by demo application code). They are: 
-    `chat-engine-react-native` (messages list and chat input field components), `chat-engine-typing-indicator` ([Chat Engine](https://github.com/pubnub/chat-engine) 
+    `chat-engine-react-native` (messages list and chat input field components), `chat-engine-typing-indicator` ([ChatEngine](https://github.com/pubnub/chat-engine) 
     plugin which allow to send events related to user typing), `react-native-vector-icons` (send button icon) and `react-navigation` (navigation 
     controller stack imitation).
-3. Install [Chat Engine](https://github.com/pubnub/chat-engine) and [React Native](https://facebook.github.io/react-native/) with all dependencies 
+3. Install [ChatEngine](https://github.com/pubnub/chat-engine) and [React Native](https://facebook.github.io/react-native/) with all dependencies 
 which is required for their proper operation. Run following command from **ReactChat** directory using terminal:  
     ```shell
     npm install 
@@ -67,13 +67,15 @@ which is required for their proper operation. Run following command from **React
     });
     ```
     Replace placeholders with keys from PubNub [account](https://admin.pubnub.com).  
-6. Run [React Native](https://facebook.github.io/react-native/) deployment server (if standalone solution not required at this moment):  
+6. Follow [Register with ChatEngine](configuration#register-with-chat-engine) step to register plugin with suitable configuration.  
+7. On [ChatEngine](https://github.com/pubnub/chat-engine) `$.ready` event use [requestPermissions](api#request-permissions-to-use-push-notifications) function to complete plugin registration process and receive device push token which will be used.  
+8. Run [React Native](https://facebook.github.io/react-native/) deployment server (if standalone solution not required at this moment):  
     ```bash
     npm start
     ```
 
-## Chat Engine server
-Use automated PubNub Functions configuration script on [this](https://chat-engine-docs.surge.sh/docs/tutorial-pubnub.html) page to prepare and launch functions which will be backend for [Chat Engine](https://github.com/pubnub/chat-engine).
+## ChatEngine server
+Use automated PubNub Functions configuration script on [this](https://chat-engine-docs.surge.sh/docs/tutorial-pubnub.html) page to prepare and launch functions which will be backend for [ChatEngine](https://github.com/pubnub/chat-engine).
 
 ## Integration into native applications
 To be able to use native _JavaScript_ and _Node_ modules in native applications, they should be modified to include [React Native](https://facebook.github.io/react-native/)
@@ -83,7 +85,7 @@ After React Native project [setup](#create-react-native-project) and chat server
 proceeded with native applications.    
 
 ### Integration into iOS application
-[Chat Engine](https://github.com/pubnub/chat-engine) can be integrated into iOS application with following steps:  
+[ChatEngine](https://github.com/pubnub/chat-engine) can be integrated into iOS application with following steps:  
 1. Navigate to **ios** directory and create `Podfile` (or update existing) with following content:  
     ```ruby
     platform :ios, '10.0'
@@ -112,7 +114,7 @@ proceeded with native applications.
     ```
 
 #### Chat demo
-Next steps describe how to add action into existing iOS application which will present view controller with chat powered by [Chat Engine](https://github.com/pubnub/chat-engine) 
+Next steps describe how to add action into existing iOS application which will present view controller with chat powered by [ChatEngine](https://github.com/pubnub/chat-engine) 
 and [React Native](https://facebook.github.io/react-native/) (to render it):  
 1. Drag&Drop `MaterialIcons.ttf` from `node_modules/react-native-vector-icons/Fonts` directory into Xcode project.  
     ![add-font-to-ios-project](https://user-images.githubusercontent.com/794617/31862576-df1dab5a-b748-11e7-8be0-a998b47d1c7f.gif)  
@@ -247,7 +249,7 @@ Notifications for Android require sine preparations like:
 5. Navigate to _General_ tab and download `google-services.json` file.
 With performed steps, application has been created and configured to support Firebase Cloud Messaging.   
 
-[Chat Engine](https://github.com/pubnub/chat-engine) can be integrated into Android application with following steps:  
+[ChatEngine](https://github.com/pubnub/chat-engine) can be integrated into Android application with following steps:  
 1. Navigate to **android** directory and create `local.properties` (if not exists) with following content:  
     ```
     sdk.dir=/Users/<current-user>/Library/Android/sdk
@@ -311,7 +313,7 @@ With performed steps, application has been created and configured to support Fir
 6. Make sure to sync Gradle after each build configuration will be changed.  
 
 #### Chat demo
-Next steps describe how to add action into existing iOS application which will present view controller with chat powered by [Chat Engine](https://github.com/pubnub/chat-engine) 
+Next steps describe how to add action into existing iOS application which will present view controller with chat powered by [ChatEngine](https://github.com/pubnub/chat-engine) 
 and [React Native](https://facebook.github.io/react-native/) (to render it):  
 1. Copy `MaterialIcons.ttf` from `node_modules/react-native-vector-icons/Fonts` directory into font assets:    
     * create assets directories if not exists  
@@ -461,7 +463,7 @@ and [React Native](https://facebook.github.io/react-native/) (to render it):
     
     Entity within _Debug support start/end_ allow [React Native](https://facebook.github.io/react-native/) display debug activity over application 
     interface.  
-    Entity within _Firebase defaults start/end_ allow provide Firebase with information about default notification icon and color (if not passed in notification payload of predefined format). Also it specify name of default notification channel to which notifications will be sent (if not specified in notification payload from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html).  
+    Entity within _Firebase defaults start/end_ allow provide Firebase with information about default notification icon and color (if not passed in notification payload of predefined format). Also it specify name of default notification channel to which notifications will be sent (if not specified in notification payload from [ChatEngine](https://chat-engine-docs.surge.sh/docs/index.html).  
     If application already has classes for `FirebaseInstanceIdService` and `FirebaseMessagingService`, then they should be modified as follows:  
 
     * To class which extends `FirebaseInstanceIdService`:  
@@ -473,7 +475,7 @@ and [React Native](https://facebook.github.io/react-native/) (to render it):
             CENNotifications.onRegistrationComplete(this, registrationToken);
             /// ...
         ```  
-        This will allow to handle changes in device's registration token which is used to receive notifications from [Chat Engine](https://chat-engine-docs.surge.sh/docs/index.html) chats.
+        This will allow to handle changes in device's registration token which is used to receive notifications from [ChatEngine](https://chat-engine-docs.surge.sh/docs/index.html) chats.
     * To class which extends `FirebaseMessagingService`:
         ```java
         @Override

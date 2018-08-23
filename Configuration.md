@@ -18,7 +18,7 @@ const ChatEngine = ChatEngineCore.create(
 ChatEngine.proto('Me', plugin({
    events: ['$.invite', 'message'],
    platforms: { ios: true, android: true }
-));
+}));
 
 ```
 This is all what required to perform minimal configuration.

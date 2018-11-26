@@ -10,10 +10,10 @@ Plug-in is extension of [Chat Engine](https://chat-engine-docs.surge.sh/docs/ind
 import ChatEngineCore from 'chat-engine';
 import { plugin } from 'chat-engine-notifications';
 
-const ChatEngine = ChatEngineCore.create(
-    { publishKey: '<PubNub account publish key>', subscribeKey: '<PubNub account subscribe key>' },
-    { endpoint: `http://<local machine network address>:3000/insecure` }
-);
+const ChatEngine = ChatEngineCore.create({ 
+    publishKey: '<PubNub account publish key>', 
+    subscribeKey: '<PubNub account subscribe key>' 
+});
 
 ChatEngine.proto('Me', plugin({
    events: ['$.invite', 'message'],

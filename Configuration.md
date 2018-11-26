@@ -55,6 +55,16 @@ Plug-in configuration object accept few options. Please check list below:
   { ignoredChats: ['chat-engine'] }
   ```  
   In example above, even if not mentioned in array, plugin will add `#read.#feed` to this list.  
+* `messageKey`:
+  * type: `String`  
+  * required: **false**  
+  * default: `message`  
+  
+  Name of key under which stored published message, which should be handled by default formatter.  
+  **Example:**  
+  ```js
+  { messageKey: 'text' }
+  ```  
 * `markAsSeen`:  
   * type: `Boolean`  
   * required: **false**  
